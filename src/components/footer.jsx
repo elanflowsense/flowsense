@@ -48,6 +48,14 @@ export function Footer() {
             </a>
           ))}
         </div> */}
+        <div className="flex justify-center gap-x-6 text-sm/6 text-white md:order-2">
+          <a href="/privacy" className="hover:text-gray-400">
+            Privacy Policy
+          </a>
+          <a href="/eula" className="hover:text-gray-400">
+            Terms
+          </a>
+        </div>
         <p className="mt-8 text-center text-sm/6 text-white md:order-1 md:mt-0">
           &copy; 2024 <span className="font-semibold">FlowSense Solutions</span>. All rights reserved.
         </p>
