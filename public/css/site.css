@@ -1,0 +1,260 @@
+/* FlowSense Solutions. Follows the V4 design handoff (22 Dec 2026). */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Inter, used only for the wordmark. These files hold only the letters in "FlowSense Solutions". */
+@font-face {
+  font-family: "Inter Wordmark";
+  src: url("../assets/inter-200-wordmark.woff2") format("woff2");
+  font-weight: 200;
+}
+@font-face {
+  font-family: "Inter Wordmark";
+  src: url("../assets/inter-800-wordmark.woff2") format("woff2");
+  font-weight: 800;
+}
+
+:root {
+  --navy: #0c1033;
+  --blue: #185ce6;
+  --button: #2563eb;
+  --sky: #60a5fa;
+  --sky-soft: #75b6ff;
+  --pale: #eaf2ff;
+  --text: #485069;
+}
+
+/* Basics */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--navy); font: 17px/1.55 "Instrument Sans", Arial, sans-serif; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.045em; line-height: 1.065; }
+h2 { font-size: clamp(43px, 4.1vw, 64px); }
+a, button { color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+button { background: none; border: 0; padding: 0; }
+a:hover, button:hover { opacity: .82; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+[hidden] { display: none !important; }
+section { padding: 110px 0; }
+
+.wrap { width: min(86%, 1320px); margin: auto; }
+.label { color: var(--blue); font-size: 16px; font-weight: 550; }
+.btn { display: inline-flex; align-items: center; padding: 15px 23px; border-radius: 2px; background: var(--button); color: #fff; font-size: 16px; font-weight: 550; }
+.more { margin-top: 20px; padding-bottom: 4px; border-bottom: 1px solid; color: var(--blue); font-weight: 550; }
+.split { display: grid; grid-template-columns: 43% 49%; justify-content: space-between; }
+.split p { font-size: 19px; }
+.split p + p { margin-top: 18px; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 5; padding: 10px 16px; background: #fff; color: var(--navy); }
+.skip:focus { top: 12px; }
+
+/* Header and hero */
+header { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
+nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 30px 0; }
+.brand { display: flex; align-items: center; font: 200 22px/.98 "Inter Wordmark", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.65px; }
+.brand b { display: block; font-weight: 800; }
+.brand img { width: 48px; height: auto; margin-right: 9px; }
+.links { display: flex; align-items: center; gap: clamp(17px, 2.2vw, 36px); font-size: 16px; }
+.links .btn { padding: 11px 20px; border: 1px solid #8995bc; background: none; font-size: 15px; }
+.menu { display: none; }
+
+.hero { position: relative; isolation: isolate; padding: clamp(70px, 6vw, 116px) 0 105px; }
+h1 { font-size: clamp(48px, 5.65vw, 88px); line-height: 1.015; letter-spacing: -.054em; }
+h1 span { color: var(--sky); }
+.hero p { max-width: min(42vw, 545px); margin: 32px 0; color: #d2d8ed; font-size: clamp(17px, 1.3vw, 21px); text-wrap: pretty; }
+.hero .btn { padding: 17px 28px; }
+.sculpture { position: absolute; right: -13%; bottom: -1px; z-index: -1; width: 65%; height: auto; object-fit: contain; mask-image: linear-gradient(90deg, transparent, #000 14%); }
+
+/* Results band */
+.impact { padding: 48px 0; background: var(--pale); }
+.impact .wrap { display: flex; align-items: center; justify-content: space-between; }
+.impact h2 { width: 23%; font-size: clamp(23px, 2.1vw, 36px); line-height: 1.14; letter-spacing: -.035em; }
+.impact dl { display: flex; justify-content: space-between; width: 68%; margin: 0; }
+.impact dl div { display: flex; flex-direction: column; }
+.impact dl div:nth-child(2) { width: 49%; }
+.impact dd { order: -1; margin: 0; color: var(--blue); font-size: clamp(46px, 4.5vw, 75px); font-weight: 500; line-height: 1.1; letter-spacing: -.055em; white-space: nowrap; }
+.impact dt { margin-top: 8px; font-size: clamp(14px, 1.15vw, 18px); }
+
+/* Our work */
+#work { padding-top: clamp(42px, 5vw, 82px); }
+article { display: grid; grid-template-columns: 43% 49%; justify-content: space-between; padding: 46px 0; border-top: 1px solid #b4c1d9; }
+article:first-child { padding-top: 0; border-top: 0; }
+article:last-child { padding-bottom: 0; }
+article h3 { font-size: clamp(30px, 2.65vw, 44px); }
+article p { max-width: 43ch; margin-top: 18px; color: #47516b; }
+.story { min-height: 237px; }
+.story h4 { margin-top: 32px; font-size: clamp(24px, 2vw, 34px); font-weight: 500; line-height: 1.15; letter-spacing: -.03em; }
+.story p { max-width: 48ch; margin-top: 12px; }
+.choices { display: flex; gap: clamp(14px, 2vw, 36px); color: var(--text); }
+.choices button { padding: 2px 0 7px; border-bottom: 2px solid transparent; }
+.choices [aria-selected="true"] { border-color: currentColor; color: var(--blue); }
+
+/* Capabilities */
+#capabilities { background: var(--navy); color: #fff; }
+.paths { display: grid; grid-template-columns: 35% 57%; justify-content: space-between; }
+.paths p { max-width: 34ch; margin-top: 23px; color: #c6d4ee; }
+details { border-top: 1px solid #435075; }
+details:last-child { border-bottom: 1px solid #435075; }
+summary { display: grid; grid-template-columns: 31% 1fr 26px; gap: 12px; align-items: center; padding: 28px 0; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary strong { font-size: 29px; font-weight: 500; letter-spacing: -.04em; }
+summary span { color: #c6d4ee; font-size: 16px; }
+summary::after { content: "+"; color: var(--sky-soft); font-size: 28px; text-align: right; }
+details[open] summary::after { content: "−"; }
+details[open] strong { color: var(--sky-soft); }
+.paths details p { margin: -8px 30px 28px calc(31% + 12px); font-size: 15px; }
+
+/* How we work */
+#approach .wrap { display: grid; grid-template-columns: 37% 57%; justify-content: space-between; }
+.steps > div + div { margin-top: 32px; }
+.steps h3 { font-size: 26px; letter-spacing: -.03em; }
+.steps p { max-width: 58ch; margin-top: 9px; color: var(--text); }
+.decision { grid-column: 1 / -1; display: grid; grid-template-columns: 43% 49%; justify-content: space-between; align-items: center; margin: 50px 0; padding: 40px 5%; background: var(--pale); }
+.decision h3 { color: var(--blue); font-size: clamp(30px, 3vw, 44px); }
+.after-title { font-size: clamp(32px, 3vw, 46px); }
+.after { grid-column: 2; }
+
+/* About */
+#about { background: var(--pale); }
+#about h2 { margin-top: 20px; font-size: clamp(40px, 3.75vw, 60px); }
+#about p { color: #364365; }
+#about .more { display: inline-block; }
+.pledges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5%; margin-top: 60px; padding-top: 36px; border-top: 1px solid #b6c9e8; color: #364365; font-size: 16px; }
+.pledges b { display: block; margin-bottom: 8px; color: var(--navy); font-size: 18px; font-weight: 550; }
+
+/* Testimonial */
+.testimonial { display: grid; grid-template-columns: 30% 65%; justify-content: space-between; align-items: center; }
+.testimonial .label { letter-spacing: 0; }
+.person { display: flex; align-items: center; gap: 16px; margin-top: 32px; font-size: 16px; }
+.person img { width: 68px; height: 76px; object-fit: cover; }
+blockquote { margin: 0; font-size: clamp(29px, 2.8vw, 44px); font-weight: 500; line-height: 1.22; letter-spacing: -.035em; }
+.proof { margin-top: 26px; color: var(--text); }
+.proof strong { color: var(--blue); }
+
+/* Contact and footer */
+#contact { border-bottom: 1px solid #ffffff33; background: linear-gradient(115deg, #10225f, var(--navy) 69%); color: #fff; }
+#contact p { color: #d7dff4; }
+#contact .btn { margin-top: 30px; }
+footer { padding: 38px 0; background: var(--navy); color: #fff; }
+footer .wrap { display: flex; align-items: center; justify-content: space-between; }
+footer a { font-size: 15px; }
+.footlinks { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+
+/* Privacy Policy and Terms */
+.legal { max-width: 760px; padding: 74px 0; }
+.legal h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.065; }
+.legal h2 { margin-top: 48px; font-size: 28px; letter-spacing: -.03em; }
+.legal h3 { margin-top: 28px; font-size: 20px; letter-spacing: -.02em; }
+.legal p, .legal li { color: var(--text); }
+.legal p { margin-top: 16px; }
+.legal li { margin-top: 8px; }
+.legal a { color: var(--blue); text-decoration: underline; }
+.legal code { overflow-wrap: anywhere; font-size: 15px; }
+
+/* Pop-ups */
+dialog { width: min(92%, 590px); max-height: 88dvh; padding: 48px; border: 0; color: var(--navy); }
+dialog::backdrop { background: #070d2cc9; }
+dialog h2 { font-size: 38px; }
+dialog h3 { margin-top: 26px; font-size: 23px; }
+dialog p { max-width: 45ch; margin-top: 10px; color: var(--text); }
+dialog .btn { margin: 24px 24px 0 0; }
+.close { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; font-size: 30px; line-height: 1; }
+
+/* Smaller laptops and tablets */
+@media (max-width: 1050px) {
+  .wrap { width: 90%; }
+  .links { gap: 16px; font-size: 14px; }
+  .hero { padding: 55px 0 68px; }
+  .sculpture { right: -18%; width: 70%; }
+  .choices { font-size: 15px; }
+}
+
+@media (max-width: 960px) {
+  .links .btn { padding: 10px; font-size: 14px; }
+  .pledges { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .person { flex-wrap: wrap; }
+}
+
+@media (max-width: 900px) {
+  section { padding: 74px 0; }
+  .menu { display: block; min-height: 44px; margin: -10px 0; }
+  .links { display: none; }
+  .links.open { position: absolute; top: 100%; display: flex; flex-direction: column; align-items: start; width: 100%; padding: 22px 0 32px; background: var(--navy); font-size: 17px; }
+  .hero p { max-width: 48vw; }
+  .sculpture { right: -21%; width: 74%; }
+  article { grid-template-columns: 1fr; gap: 26px; }
+  .story { min-height: 200px; }
+  .paths { grid-template-columns: 1fr; gap: 48px; }
+  .paths p { max-width: 60ch; }
+}
+
+@media (max-width: 850px) {
+  .impact { padding: 36px 0; }
+  .impact .wrap { display: block; }
+  .impact h2 { width: 100%; font-size: 22px; }
+  .impact dl { width: 100%; margin-top: 24px; }
+  .impact dl div { width: 22%; }
+  .impact dl div:nth-child(2) { width: 46%; }
+  .impact dd { font-size: clamp(28px, 7vw, 52px); }
+  .impact dt { line-height: 1.3; }
+}
+
+/* Phones */
+@media (max-width: 720px) {
+  section { padding: 62px 0; }
+  h2 { font-size: 40px; }
+  .wrap { width: 88%; }
+  .btn { padding: 13px 15px; font-size: 14px; }
+  .split { grid-template-columns: 1fr; gap: 28px; }
+  .split p { font-size: 17px; }
+
+  nav { padding: 21px 0; }
+  .brand { font-size: 17.6px; }
+  .brand img { width: 39px; }
+  .menu { font-size: 15px; }
+  .links.open { gap: 24px; border-top: 1px solid #ffffff44; }
+
+  .hero { padding: 42px 0 0; }
+  h1 { font-size: 10.45vw; line-height: 1.04; }
+  .hero p { max-width: 100%; margin: 22px 0 25px; font-size: 16px; }
+  .hero .btn { padding: 14px 18px; font-size: 15px; }
+  .sculpture { position: relative; right: auto; display: block; width: 109%; max-height: 415px; margin: -11% 0 -2% 1%; mask-image: none; }
+
+  #work { padding-bottom: 38px; }
+  article { gap: 30px; padding: 32px 0; }
+  .story { min-height: 212px; }
+  .story h4 { margin-top: 22px; }
+  .choices { justify-content: space-between; gap: 4px; font-size: clamp(13px, 3.7vw, 16px); }
+
+  .paths { gap: 35px; }
+  summary { grid-template-columns: 1fr 25px; gap: 4px; padding: 20px 0; }
+  summary span { grid-row: 2; grid-column: 1; }
+  summary::after { grid-row: 1; grid-column: 2; }
+  .paths details p { margin: 0 20px 24px 0; }
+
+  #approach .wrap { display: block; }
+  .steps { margin-top: 34px; }
+  .decision { grid-template-columns: 1fr; gap: 16px; margin: 36px 0; padding: 25px; }
+
+  .pledges { grid-template-columns: 1fr; gap: 18px; margin-top: 36px; }
+  .pledges b { margin-bottom: 2px; }
+  .testimonial { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+  .testimonial > div { display: contents; }
+  .person { order: 3; margin: 0; }
+
+  footer .wrap { flex-direction: column; align-items: start; gap: 20px; }
+  dialog { padding: 40px 24px; }
+}
+
+@media (max-width: 420px) {
+  .impact { padding-bottom: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
