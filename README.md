@@ -10,5 +10,5 @@ Vercel publishes the `public` folder. Anything merged to `main` goes live, so ma
 | `public/privacy/`, `public/eula/` | Privacy Policy and Terms |
 | `public/css/site.css` | Colors, sizes and layout |
 | `public/js/site.js` | Pop-ups, tabs, the phone menu and the booking link (`BOOKING_URL`) |
-| `public/assets/` | Logo, photo, artwork and fonts |
+| `public/assets/` | Logo, photos, tool logos, artwork and fonts |
 | `vercel.json` | Tells Vercel to publish the files as they are |
