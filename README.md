@@ -12,3 +12,4 @@ Vercel publishes the `public` folder. Anything merged to `main` goes live, so ma
 | `public/js/site.js` | Pop-ups, tabs, the phone menu and the booking link (`BOOKING_URL`) |
 | `public/assets/` | Logo, photos, tool logos, artwork and fonts |
 | `vercel.json` | Tells Vercel to publish the files as they are |
+| `package.json` | Sets a Node.js version Vercel still supports. The site itself doesn't use Node.js |
