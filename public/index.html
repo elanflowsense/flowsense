@@ -47,80 +47,56 @@
   </header>
 
   <main>
-    <section class="impact" aria-label="Grupo Estrella lending results">
-      <div class="wrap">
-        <h2>Grupo Estrella’s lending results</h2>
-        <dl>
-          <div><dt>Loan volume</dt><dd>4×</dd></div>
-          <div><dt>Per application, down from 30 minutes</dt><dd>Under 5 min</dd></div>
-          <div><dt>Additional hires</dt><dd>0</dd></div>
-        </dl>
-      </div>
-    </section>
-
     <section id="work" aria-label="Our work">
       <div class="wrap">
-        <article>
-          <div>
-            <h3>Four times the loan volume. Same size team.</h3>
-            <p>At Grupo Estrella, underwriting time fell from 30 minutes to under 5 minutes per application. The team now processes four times as many loans without adding staff.</p>
-            <button class="more" type="button" data-opens="case-lending">Read the lending case study</button>
-            <div class="systems">
-              <span>Systems integrated</span>
-              <span class="tool"><img class="logo-pipedrive" src="assets/tools/pipedrive.svg" alt="Pipedrive"></span>
-              <span class="tool"><img src="assets/tools/quickbooks.svg" alt="">QuickBooks</span>
-            </div>
+        <article class="case-row case-row-video-first" id="forecast">
+          <div class="case-topline">01 / Learn how we forecasted revenue 30, 60 and 90 days ahead, by category</div>
+          <div class="case-video">
+            <p class="case-video-label">Forecasting story · 1 minute 39 seconds</p>
+            <video controls preload="metadata" playsinline poster="assets/forecast-thumbnail-1280.jpg" aria-label="Revenue forecasting story for an online brand">
+              <source src="assets/flowsense-forecast-v1.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
           </div>
-          <div class="story">
-            <div class="choices" role="tablist" aria-label="Lending case study">
-              <button type="button" role="tab" id="lending-tab-1" aria-controls="lending-1" aria-selected="true">What stayed</button>
-              <button type="button" role="tab" id="lending-tab-2" aria-controls="lending-2" aria-selected="false">What changed</button>
-              <button type="button" role="tab" id="lending-tab-3" aria-controls="lending-3" aria-selected="false">The result</button>
-            </div>
-            <div role="tabpanel" id="lending-1" aria-labelledby="lending-tab-1">
-              <h4>We kept the existing CRM.</h4>
-              <p>It already captured applications. The gap was what happened between intake and an underwriting decision.</p>
-            </div>
-            <div role="tabpanel" id="lending-2" aria-labelledby="lending-tab-2" hidden>
-              <h4>We built a review workspace.</h4>
-              <p>The workspace gathers application details and runs the lender’s standard checks against each record.</p>
-            </div>
-            <div role="tabpanel" id="lending-3" aria-labelledby="lending-tab-3" hidden>
-              <h4>Underwriting takes under 5 minutes.</h4>
-              <p>Routine applications pass standard checks automatically. Underwriters focus on exceptions. Each application used to take 30 minutes.</p>
-            </div>
+          <div class="case-copy">
+            <h3>Revenue forecasts that kept up with daily sales</h3>
+            <p>We combined Shopify sales, advertising and product activity in a daily forecast by category. Each prediction was checked against what actually sold, giving the team a clearer view for inventory, marketing and cash planning.</p>
+            <a class="more" href="case-studies/forecast/">Read the forecasting case study</a>
+            <div class="tech-stack"><div class="stack-group"><span>Platforms we integrated with</span><ul><li class="tool"><img class="logo-shopify" src="/assets/tools/shopify.svg" alt="">Shopify</li><li class="tool"><img class="logo-google-ads flat" src="/assets/tools/google-ads.svg" alt="">Google Ads</li><li class="tool"><img class="logo-facebook flat" src="/assets/tools/facebook.svg" alt="">Facebook Ads</li><li class="tool"><img class="logo-instagram flat" src="/assets/tools/instagram.svg" alt="">Instagram Ads</li><li class="tool"><img class="logo-amplitude flat" src="/assets/tools/amplitude.svg" alt="">Amplitude</li></ul></div><div class="stack-group"><span>Technologies we used</span><ul><li class="tool"><img class="logo-bigquery" src="/assets/tools/bigquery.svg" alt="">BigQuery</li><li class="tool"><img class="logo-databricks flat" src="/assets/tools/databricks.svg" alt="">Databricks</li><li class="tool"><img class="logo-airflow flat" src="/assets/tools/airflow.svg" alt="">Airflow</li></ul></div></div>
           </div>
         </article>
 
-        <article>
-          <div>
-            <h3>Automated reporting for hundreds of clients</h3>
-            <p>Yona Solutions spent hours per client preparing profit and loss statements. Today, reports go out automatically, giving the finance team more time for analysis and client relationships.</p>
-            <button class="more" type="button" data-opens="case-reporting">Read the reporting case study</button>
-            <div class="systems">
-              <span>Systems integrated</span>
-              <span class="tool"><img src="assets/tools/netsuite.svg" alt="">NetSuite</span>
-              <span class="tool"><img src="assets/tools/excel.svg" alt="">Excel</span>
-            </div>
+        <article class="case-row case-row-video-right" id="inventory">
+          <div class="case-topline">02 / How we brought plant, warehouse, truck and store inventory into one view</div>
+          <div class="case-copy">
+            <h3>One view of stock across the whole journey</h3>
+            <p>From SAP and Manhattan to UPS and Shopify, we brought inventory data into BigQuery and Power BI to show where stock was at that moment and where it had been on a past date.</p>
+            <a class="more" href="case-studies/inventory/">Read the inventory case study</a>
+            <div class="tech-stack"><div class="stack-group"><span>Platforms we integrated with</span><ul><li class="tool"><img class="logo-sap flat" src="/assets/tools/sap.svg" alt="SAP"></li><li class="tool"><img class="logo-manhattan flat" src="/assets/tools/manhattan.svg" alt="Manhattan"></li><li class="tool"><img class="logo-ups flat" src="/assets/tools/ups.svg" alt="UPS"></li><li class="tool"><img class="logo-shopify" src="/assets/tools/shopify.svg" alt="">Shopify</li></ul></div><div class="stack-group"><span>Technologies we used</span><ul><li class="tool"><img class="logo-bigquery" src="/assets/tools/bigquery.svg" alt="">BigQuery</li><li class="tool"><img class="logo-dbt" src="/assets/tools/dbt.svg" alt="dbt"></li><li class="tool"><img class="logo-airflow flat" src="/assets/tools/airflow.svg" alt="">Airflow</li><li class="tool"><img class="logo-powerbi flat" src="/assets/tools/powerbi.svg" alt="">Power BI</li></ul></div></div>
           </div>
-          <div class="story">
-            <div class="choices" role="tablist" aria-label="Reporting case study">
-              <button type="button" role="tab" id="reporting-tab-1" aria-controls="reporting-1" aria-selected="true">What stayed</button>
-              <button type="button" role="tab" id="reporting-tab-2" aria-controls="reporting-2" aria-selected="false">What changed</button>
-              <button type="button" role="tab" id="reporting-tab-3" aria-controls="reporting-3" aria-selected="false">The result</button>
-            </div>
-            <div role="tabpanel" id="reporting-1" aria-labelledby="reporting-tab-1">
-              <h4>We kept NetSuite and Excel.</h4>
-              <p>The accounting records were reliable, and analysts already used Excel to compare results with budgets.</p>
-            </div>
-            <div role="tabpanel" id="reporting-2" aria-labelledby="reporting-tab-2" hidden>
-              <h4>We connected the two.</h4>
-              <p>A custom Excel add-in brings live accounting figures into the workbook without a manual export.</p>
-            </div>
-            <div role="tabpanel" id="reporting-3" aria-labelledby="reporting-tab-3" hidden>
-              <h4>Hours of manual work per client, automated.</h4>
-              <p>Each recipient group gets the right P&amp;L in Excel and PDF. Analysts can spend month-end reviewing the numbers.</p>
-            </div>
+          <div class="case-video">
+            <p class="case-video-label">Inventory story · 1 minute 21 seconds</p>
+            <video controls preload="metadata" playsinline poster="assets/inventory-thumbnail-1280.jpg" aria-label="Inventory case study film">
+              <source src="assets/flowsense-inventory-v7.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+          </div>
+        </article>
+
+        <article class="case-row case-row-video-first" id="attendance">
+          <div class="case-topline">03 / We turned class attendance into the right follow-up at the right time</div>
+          <div class="case-video">
+            <p class="case-video-label">Education story · 1 minute 39 seconds</p>
+            <video controls preload="metadata" playsinline poster="assets/education-thumbnail-1280.jpg" aria-label="Class attendance case study film">
+              <source src="assets/flowsense-education-v4.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+          </div>
+          <div class="case-copy">
+            <h3>The right message after every class</h3>
+            <p>Registrations, attendance and no-shows triggered reminders, follow-ups and cross-sell journeys. The team kept Salesforce while the data and campaign rules connected behind it.</p>
+            <a class="more" href="case-studies/attendance/">Read the education case study</a>
+            <div class="tech-stack"><div class="stack-group"><span>Platforms we integrated with</span><ul><li class="tool"><img class="logo-salesforce" src="/assets/tools/salesforce.svg" alt="Salesforce"></li><li class="tool"><img class="logo-iterable flat" src="/assets/tools/iterable.svg" alt="Iterable"></li></ul></div><div class="stack-group"><span>Technologies we used</span><ul><li class="tool"><img class="logo-snowflake" src="/assets/tools/snowflake.svg" alt="Snowflake"></li><li class="tool"><img class="logo-dbt" src="/assets/tools/dbt.svg" alt="dbt"></li><li class="tool"><img class="logo-airflow flat" src="/assets/tools/airflow.svg" alt="">Airflow</li><li class="tool"><img class="logo-hightouch flat" src="/assets/tools/hightouch.svg" alt="Hightouch"></li><li class="tool"><img class="logo-looker" src="/assets/tools/looker.svg" alt="Looker"></li></ul></div></div>
           </div>
         </article>
       </div>
@@ -169,20 +145,28 @@
 
     <section id="approach">
       <div class="wrap">
-        <h2>How we work together</h2>
-        <div class="steps">
-          <div><h3>Walk through the work</h3><p>We sit down with the people doing the job and follow a real task through their spreadsheets, systems and handoffs.</p></div>
-          <div><h3>Find the bottleneck</h3><p>We identify where time or accuracy is lost and agree on how you’ll know the change worked.</p></div>
-          <div><h3>Compare the options</h3><p>We weigh improvements to existing tools against a new platform or a custom build, including licensing, migration and training.</p></div>
+        <div class="process-head">
+          <div><p class="label">Our process</p><h2>How we work together</h2></div>
+          <p>A clear path from the first conversation to a working solution.</p>
+        </div>
+        <div class="process-phase">
+          <div class="phase-intro"><span>01 / Diagnose</span></div>
+          <ol class="process-list">
+            <li><span class="process-number">01</span><div><h3>Walk through the work</h3><p>We follow a real task through the spreadsheets, systems and handoffs your team uses every day.</p></div></li>
+            <li><span class="process-number">02</span><div><h3>Find the bottleneck</h3><p>Together, we pinpoint where time or accuracy is lost and agree on what a better result would look like.</p></div></li>
+            <li><span class="process-number">03</span><div><h3>Compare the options</h3><p>We compare changes to existing tools, a new platform and custom software, with cost, migration and training in view.</p></div></li>
+          </ol>
         </div>
         <div class="decision">
-          <h3>You decide whether<br>and how to proceed.</h3>
-          <p>Before you buy software or commit to a build, you get a written recommendation covering scope, cost, disruption and risk. You can take it to your own team or continue with ours.</p>
+          <div class="decision-label">The decision point <span aria-hidden="true">↗</span></div>
+          <div><h3>You decide what<br>happens next.</h3><p>You receive a written recommendation covering scope, cost, disruption and risk. Share it with your team, or have us carry it through.</p></div>
         </div>
-        <h3 class="after-title">If you proceed</h3>
-        <div class="steps after">
-          <div><h3>Build and test</h3><p>If you proceed, the same senior team delivers in stages. The people who use the system test each workflow as we go.</p></div>
-          <div><h3>Hand over and refine</h3><p>We document how everything works, train your team and stay available as the business changes.</p></div>
+        <div class="process-phase process-phase-delivery">
+          <div class="phase-intro"><span>02 / If you proceed</span></div>
+          <ol class="process-list" start="4">
+            <li><span class="process-number">04</span><div><h3>Build and test</h3><p>The same senior team delivers in stages, with the people using the system testing each workflow along the way.</p></div></li>
+            <li><span class="process-number">05</span><div><h3>Hand over and refine</h3><p>We document the setup, train your team and stay available as the business changes.</p></div></li>
+          </ol>
         </div>
       </div>
     </section>
@@ -212,8 +196,8 @@
     <section id="testimonials">
       <div class="wrap">
         <h2 class="label">What clients say</h2>
-        <div class="quotes">
-          <div>
+        <div class="testimonial-slider" role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="quote-slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
             <blockquote>“FlowSense Solutions not only built us a fully automated CRM for application intake, but also provided additional operations improvements along the way…”</blockquote>
             <p class="proof">Grupo Estrella now processes <strong>4× the loan volume</strong> with the same team.</p>
             <div class="person">
@@ -221,12 +205,17 @@
               <div><b>Aaron Liberman</b><br>COO, Grupo Estrella</div>
             </div>
           </div>
-          <div>
+          <div class="quote-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" hidden>
             <blockquote>“FlowSense Solutions gave us the data foundation we didn’t know we were missing. Our reporting went from a manual headache to a fully automated pipeline, and we finally have the visibility to make confident, data-driven decisions as we scale.”</blockquote>
             <div class="person">
               <img src="assets/patrick-mcdonnell.jpg" alt="Patrick McDonnell" width="68" height="76">
               <div><b>Patrick McDonnell</b><br>CEO, Flapjack</div>
             </div>
+          </div>
+          <div class="testimonial-controls">
+            <button type="button" class="testimonial-prev" aria-label="Previous testimonial">←</button>
+            <span class="testimonial-status" role="status" aria-live="polite">1 of 2 · Aaron Liberman</span>
+            <button type="button" class="testimonial-next" aria-label="Next testimonial">→</button>
           </div>
         </div>
       </div>
@@ -257,34 +246,6 @@
     </div>
   </footer>
 
-  <dialog id="case-lending" aria-labelledby="case-lending-title">
-    <button class="close" type="button" aria-label="Close" data-closes>×</button>
-    <h2 id="case-lending-title">Grupo Estrella</h2>
-    <h3>The result</h3>
-    <p>Underwriting fell from 30 minutes to under 5 minutes per application. The business now processes four times the loan volume with the same headcount.</p>
-    <h3>The business challenge</h3>
-    <p>Reviewers moved between the CRM, supporting documents and lending criteria to check each application. As volume grew, routine checks competed with more complex reviews.</p>
-    <h3>Our recommendation</h3>
-    <p>Keep the CRM as the source of application records. Bring the supporting information and rules together where underwriters make decisions.</p>
-    <h3>What we implemented</h3>
-    <p>A loan management workspace syncs with the CRM and checks applications against the lender’s rules. Standard cases pass routine checks automatically. Exceptions go to an underwriter for review.</p>
-    <button class="more" type="button" data-opens="booking">Book a discovery call</button>
-  </dialog>
-
-  <dialog id="case-reporting" aria-labelledby="case-reporting-title">
-    <button class="close" type="button" aria-label="Close" data-closes>×</button>
-    <h2 id="case-reporting-title">Yona Solutions</h2>
-    <h3>The result</h3>
-    <p>Automated P&amp;L delivery now serves hundreds of clients. Work that took hours per client runs automatically, freeing the finance team for analysis and client relationships.</p>
-    <h3>The business challenge</h3>
-    <p>Each client needed its own P&amp;L. Pulling figures, preparing files and sending each report to the right group made month-end repetitive.</p>
-    <h3>Our recommendation</h3>
-    <p>Keep NetSuite as the accounting source and Excel as the place to analyze the numbers. Automate the handoffs between them.</p>
-    <h3>What we implemented</h3>
-    <p>A custom Excel add-in brings in live figures for budget comparisons. A separate reporting process generates client P&amp;Ls and emails Excel and PDF files to the appropriate groups on schedule.</p>
-    <button class="more" type="button" data-opens="booking">Book a discovery call</button>
-  </dialog>
-
   <dialog id="booking" aria-labelledby="booking-title">
     <button class="close" type="button" aria-label="Close" data-closes>×</button>
     <h2 id="booking-title">What slows your team down?</h2>
@@ -295,6 +256,6 @@
     <button class="more" type="button" data-closes>Return to the page</button>
   </dialog>
 
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=2"></script>
 </body>
 </html>

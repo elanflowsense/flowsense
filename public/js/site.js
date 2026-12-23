@@ -71,6 +71,26 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
   select(tabs[0]);
 }
 
+// Show one client quote at a time. The buttons wrap around in both directions.
+const testimonialSlider = document.querySelector(".testimonial-slider");
+if (testimonialSlider) {
+  const slides = [...testimonialSlider.querySelectorAll(".quote-slide")];
+  const status = testimonialSlider.querySelector(".testimonial-status");
+  let activeIndex = 0;
+
+  function showTestimonial(index) {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      slide.hidden = slideIndex !== activeIndex;
+    });
+    const name = slides[activeIndex].querySelector(".person b").textContent;
+    status.textContent = `${activeIndex + 1} of ${slides.length} · ${name}`;
+  }
+
+  testimonialSlider.querySelector(".testimonial-prev").addEventListener("click", () => showTestimonial(activeIndex - 1));
+  testimonialSlider.querySelector(".testimonial-next").addEventListener("click", () => showTestimonial(activeIndex + 1));
+}
+
 // Menu on phones and tablets.
 const menu = document.querySelector(".menu");
 const links = document.getElementById("links");
