@@ -111,3 +111,42 @@ document.addEventListener("keydown", (event) => {
     menu.focus();
   }
 });
+
+// Case studies: each stays at the top while the next one slides up over it.
+// Only when every story fits on the screen, so nothing is ever cut off.
+const work = document.getElementById("work");
+if (work) {
+  const rows = [...work.querySelectorAll(".case-row")];
+  const wide = window.matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)");
+
+  const banner = work.querySelector(".work-banner");
+
+  function paint() {
+    if (!work.classList.contains("stacked")) return;
+    rows.forEach((row, index) => {
+      const next = rows[index + 1];
+      const covered = next ? Math.min(Math.max(1 - (next.getBoundingClientRect().top - banner.offsetHeight) / row.offsetHeight, 0), 1) : 0;
+      row.style.setProperty("--covered", covered.toFixed(3));
+      if (covered > 0.6) row.querySelector("video").pause();
+    });
+  }
+
+  function layout() {
+    work.classList.remove("stacked");
+    // The longest story, plus 28px above and below, has to fit under the banner.
+    const height = 56 + Math.max(...rows.map((row) => {
+      const style = getComputedStyle(row);
+      return row.offsetHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    }));
+    // Each card fills the screen under the banner, so the next story stays out of sight.
+    work.style.setProperty("--card-height", `${window.innerHeight - banner.offsetHeight}px`);
+    work.style.setProperty("--banner-height", `${banner.offsetHeight}px`);
+    work.classList.toggle("stacked", wide.matches && height + banner.offsetHeight <= window.innerHeight);
+    paint();
+  }
+
+  window.addEventListener("scroll", () => requestAnimationFrame(paint), { passive: true });
+  window.addEventListener("resize", layout);
+  window.addEventListener("load", layout);
+  document.fonts.ready.then(layout);
+}

@@ -85,10 +85,20 @@ article p { max-width: 43ch; margin-top: 18px; color: #47516b; }
 .choices [aria-selected="true"] { border-color: currentColor; color: var(--blue); }
 
 /* Case study films */
-#work .case-row { grid-template-columns: minmax(0, 55%) minmax(0, 40%); align-items: start; column-gap: 5%; row-gap: 16px; padding: 48px 0; }
+#work { padding-top: 0; }
+.work-banner { position: sticky; top: 0; z-index: 3; margin-bottom: 8px; padding: 18px 0; border-bottom: 1px solid #d5dfef; background: #fff; text-align: center; }
+.work-banner h2 { margin: 0; color: var(--navy); font-size: clamp(32px, 3.4vw, 44px); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; }
+.work-banner h2 em { color: var(--blue); font-family: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
+#work .case-row { scroll-margin-top: 90px; }
+#work .case-row { grid-template-columns: minmax(0, 55%) minmax(0, 40%); align-items: start; column-gap: 5%; row-gap: 16px; padding: 96px 0; }
 #work .case-row:first-child { padding-top: 0; }
 #work .case-row-video-right { grid-template-columns: minmax(0, 40%) minmax(0, 55%); }
 #work .case-row:last-child { padding-bottom: 0; }
+/* Stacked scrolling (switched on by site.js): one story per screen, the next slides over it */
+#work.stacked { overflow-x: clip; }
+#work.stacked .case-row { position: sticky; top: var(--banner-height); height: var(--card-height); align-content: center; padding: 28px 0; border: 0; --sheet: color-mix(in srgb, #dbe5fc calc(var(--covered, 0) * 100%), #fff); background: var(--sheet); box-shadow: 0 0 0 100vmax var(--sheet); clip-path: inset(-24px -100vmax 0); }
+#work.stacked .case-row + .case-row::before { content: ""; position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: 1px; background: #d5dfef; box-shadow: 0 -8px 24px rgba(16, 24, 64, .09); }
+#work.stacked .case-row > * { opacity: calc(1 - var(--covered, 0) * .55); transform: translateY(calc(var(--covered, 0) * -60px)); }
 .case-topline { grid-column: 1 / -1; color: var(--blue); font-size: clamp(21px, 2.1vw, 30px); font-weight: 500; line-height: 1.18; letter-spacing: -.025em; }
 .case-video, .case-copy { min-width: 0; }
 .case-video-label { margin: 0 0 10px; color: #5d6985; font-size: 13px; line-height: 1.35; }
