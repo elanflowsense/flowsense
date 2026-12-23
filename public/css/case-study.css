@@ -1,0 +1,86 @@
+/* Dedicated case study pages */
+.cs-header { background: #fff; border-bottom: 1px solid #d6dfef; }
+.cs-nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.cs-nav .brand { font-size: 20px; }
+.cs-nav .brand img { width: 42px; }
+.cs-back { color: var(--blue); font-size: 15px; font-weight: 600; }
+.cs-hero { padding: 72px 0 74px; }
+.cs-kicker { color: var(--blue); font-size: 14px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+.cs-hero h1 { max-width: 18ch; margin-top: 18px; font-size: clamp(43px, 5.2vw, 76px); line-height: 1.06; }
+.cs-deck { max-width: 62ch; margin-top: 24px; color: var(--text); font-size: clamp(18px, 1.6vw, 23px); line-height: 1.45; }
+.cs-video { margin: 46px 0 0; }
+.cs-video video { display: block; width: 100%; max-height: 720px; aspect-ratio: 16 / 9; background: var(--pale); border: 1px solid #cbd6e9; }
+.cs-video figcaption { margin-top: 10px; color: #66718a; font-size: 14px; }
+.cs-tech-band { padding: 25px 0; border-top: 1px solid #d5dfef; border-bottom: 1px solid #d5dfef; }
+.cs-tech-band .stack-group { display: flex; align-items: center; gap: 32px; }
+.cs-tech-band h2 { flex: 0 0 185px; margin: 0; color: #5d6985; font-size: 14px; font-weight: 550; letter-spacing: 0; }
+.cs-hero .cs-draft-note { max-width: 75ch; margin-top: 28px; padding: 16px 20px; border-left: 3px solid var(--blue); background: var(--pale); color: var(--navy); font-size: 15px; }
+.cs-glance-band { padding: 48px 0; background: var(--pale); }
+.cs-glance-band h2 { margin-bottom: 24px; color: var(--blue); font-size: 15px; font-weight: 650; letter-spacing: .08em; }
+.cs-glance-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 42px; }
+.cs-glance-lines p { padding: 14px 0; border-top: 1px solid #c6d6ef; color: #364365; font-size: 16px; }
+.cs-facts { padding: 44px 0; background: var(--pale); }
+.cs-facts .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cs-fact { padding-left: 24px; border-left: 2px solid #9bb6ee; }
+.cs-fact strong { display: block; color: var(--blue); font-size: clamp(28px, 3vw, 44px); font-weight: 500; line-height: 1.1; letter-spacing: -.04em; }
+.cs-fact span { display: block; margin-top: 7px; color: #47516b; font-size: 15px; }
+.cs-story { display: grid; grid-template-columns: 25% minmax(0, 68%); justify-content: space-between; padding: 90px 0 120px; }
+.cs-index { position: sticky; top: 24px; align-self: start; }
+.cs-index p { color: var(--blue); font-size: 14px; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; }
+.cs-index a { display: block; width: fit-content; margin-top: 17px; color: #5a647f; font-size: 16px; }
+.cs-content { min-width: 0; }
+.cs-block { padding: 0 0 48px; border-bottom: 1px solid #c6d0e4; scroll-margin-top: 28px; }
+.cs-block + .cs-block { padding-top: 48px; }
+.cs-block:last-child { padding-bottom: 0; border: 0; }
+.cs-block h2 { margin-bottom: 18px; font-size: clamp(32px, 3vw, 46px); }
+.cs-block h2 { text-transform: lowercase; }
+.cs-block h2::first-letter { text-transform: uppercase; }
+.cs-block > h3 { margin: 28px 0 10px; color: var(--navy); font-size: 22px; }
+.cs-block p { max-width: 67ch; color: var(--text); font-size: 19px; line-height: 1.6; }
+.cs-block p + p { margin-top: 17px; }
+.cs-block p.cs-draft-note { margin-top: 24px; padding: 18px 22px; border-left: 3px solid var(--blue); background: var(--pale); color: var(--navy); font-size: 16px; font-weight: 600; }
+.cs-block ul { margin: 18px 0 0; padding-left: 24px; color: var(--text); font-size: 18px; line-height: 1.65; }
+.cs-block li + li { margin-top: 9px; }
+.cs-flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 28px 0; padding: 22px 24px; background: var(--pale); color: var(--navy); font-size: 17px; font-weight: 600; line-height: 1.45; }
+.cs-flow span { color: var(--blue); }
+.cs-streams { display: grid; gap: 12px; margin: 28px 0; }
+.cs-streams > div { padding: 22px 24px; border: 1px solid #cbd6e9; }
+.cs-streams h3 { margin-bottom: 7px; color: var(--navy); font-size: 20px; }
+.cs-streams p { font-size: 17px; }
+.cs-callout { margin-top: 30px; padding: 26px 30px; background: var(--pale); color: var(--navy); font-size: clamp(21px, 2vw, 28px); line-height: 1.35; letter-spacing: -.025em; }
+.cs-cta { padding: 70px 0; background: var(--navy); color: #fff; }
+.cs-cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+.cs-cta h2 { max-width: 15ch; font-size: clamp(34px, 3.7vw, 54px); }
+.cs-cta p { max-width: 43ch; margin-top: 14px; color: #d3dcf0; }
+.cs-related { padding: 64px 0 74px; }
+.cs-related h2 { font-size: 28px; }
+.cs-related-links { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+.cs-related-links a { display: block; padding: 26px; border: 1px solid #cbd6e9; color: var(--blue); font-size: 20px; font-weight: 550; line-height: 1.3; }
+.cs-related-links span { display: block; margin-bottom: 9px; color: #69748e; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; }
+.cs-footer { padding: 28px 0; background: var(--navy); color: #fff; }
+.cs-footer .wrap { display: flex; justify-content: space-between; gap: 24px; }
+.cs-footer a { font-size: 14px; }
+@media (max-width: 800px) {
+  .cs-story { grid-template-columns: 1fr; gap: 40px; padding: 65px 0 80px; }
+  .cs-index { position: static; }
+  .cs-index a { display: inline-block; margin: 10px 20px 0 0; }
+  .cs-facts .wrap { gap: 15px; }
+}
+@media (max-width: 620px) {
+  .cs-nav { padding: 18px 0; }
+  .cs-nav .brand { font-size: 16px; }
+  .cs-nav .brand img { width: 36px; }
+  .cs-back { max-width: 105px; font-size: 13px; text-align: right; }
+  .cs-hero { padding: 48px 0 56px; }
+  .cs-video { margin-top: 32px; }
+  .cs-tech-band .stack-group { display: block; }
+  .cs-tech-band h2 { margin-bottom: 12px; }
+  .cs-facts .wrap { grid-template-columns: 1fr; gap: 25px; }
+  .cs-glance-lines { grid-template-columns: 1fr; }
+  .cs-block p { font-size: 17px; }
+  .cs-cta .wrap { display: block; }
+  .cs-cta .btn { margin-top: 25px; }
+  .cs-related-links { grid-template-columns: 1fr; }
+  .cs-footer .wrap { display: block; }
+  .cs-footer a { display: inline-block; margin: 12px 18px 0 0; }
+}

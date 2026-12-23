@@ -1,19 +1,15 @@
 # FlowSense Solutions
 
-## Description
+The website at https://www.flowsensesolutions.com/. It is plain HTML, CSS and JavaScript, so there is nothing to install or build. To see it, open `public/index.html` in a browser.
 
-This is the homepage for the consulting firm, FlowSense Solutions. Visit the deployed site at https://www.flowsensesolutions.com/
+Vercel publishes the `public` folder. Anything merged to `main` goes live, so make changes on a branch and check the Vercel preview first.
 
-## Usage
-
-Navigate through the site to view FlowSense Solution's services, case studies, technology partners, testimonials, and how to contact.
-
-## Features
-
-Built with
-
-- [Tailwind CSS](https://tailwindcss.com/docs) - the official Tailwind CSS documentation
-- [Next.js](https://nextjs.org/docs) - the official Next.js documentation
-- [Headless UI](https://headlessui.dev) - the official Headless UI documentation
-- [Sanity](https://www.sanity.io) - the Sanity website
-- [Resend](https://resend.com/) - the Resend website
+| File | What it holds |
+| --- | --- |
+| `public/index.html` | All the words on the home page |
+| `public/privacy/`, `public/eula/` | Privacy Policy and Terms |
+| `public/css/site.css` | Colors, sizes and layout |
+| `public/js/site.js` | Pop-ups, tabs, the phone menu and the booking link (`BOOKING_URL`) |
+| `public/assets/` | Logo, photos, tool logos, artwork and fonts |
+| `vercel.json` | Tells Vercel to publish the files as they are |
+| `package.json` | Sets a Node.js version Vercel still supports. The site itself doesn't use Node.js |
