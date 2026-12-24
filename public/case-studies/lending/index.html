@@ -11,6 +11,8 @@
   <link rel="icon" href="../../assets/logo.png">
   <link rel="stylesheet" href="../../css/site.css">
   <link rel="stylesheet" href="../../css/case-study.css">
+  <link rel="stylesheet" href="/css/architecture.css">
+  <script defer src="/js/architecture.js"></script>
 </head>
 <body>
   <a class="skip" href="#story">Skip to case study</a>
@@ -33,7 +35,50 @@
       <p><strong>Underwriting time</strong> · Over one hour to under five minutes per loan</p>
       <p><strong>Monthly savings</strong> · More than $17,000 on external software and tools</p>
     </div></div></section>
-<div class="cs-story wrap" id="story"><aside class="cs-index" aria-label="On this page"><p>In this story</p><a href="#section-1">Where applications got stuck</a><a href="#section-2">One file for each borrower</a><a href="#section-3">What happens after approval</a><a href="#section-4">A view across all loans</a><a href="#section-5">What changed</a><a href="#section-6">What we learned</a></aside><div class="cs-content">
+<section class="architecture" id="architecture" aria-labelledby="architecture-title">
+<div class="wrap">
+<h2 id="architecture-title">Architecture overview</h2>
+<p class="arch-summary">The CRM gathers evidence in one borrower file. An underwriter makes the credit decision, and an approval starts loan setup and funding.</p>
+<div class="arch-map">
+<svg aria-hidden="true"><path class="arch-wire" stroke="#8194b4" stroke-width="1.5" fill="none"/><path class="arch-arrows" fill="#536e99"/></svg>
+<div class="arch-stage"><h3>Application</h3><ul class="arch-sequence">
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h14l5 5v21H7z M20 3v7h6 M12 15h9 M12 20h9 M12 25h5"/></svg><strong>Jotform</strong><span>Borrower application</span></li>
+<li><img src="/assets/lending/pipedrive.svg" alt=""><strong>Pipedrive</strong><span>Contact and deal stage</span></li>
+</ul></div>
+<div class="arch-stage"><h3>Review inputs</h3><ul>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h10l3 4h13v16H3z M10 19l4 4 8-8"/></svg><strong>Identity and credit</strong><span>LexisNexis and Experian</span></li>
+<li><img src="/assets/lending/nortridge.svg" alt=""><strong>Nortridge</strong><span>Past loans and payments</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h26v20H3z M3 7l13 10L29 7 M3 26l10-11 M29 26L19 15"/></svg><strong>Gmail and Zoom</strong><span>Documents and messages</span></li>
+</ul></div>
+<div class="arch-stage"><h3>Underwriting</h3><ul>
+<li class="arch-focus"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M22 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0 M5 28a11 9 0 0 1 22 0Z"/></svg><strong>Custom CRM</strong><span>An underwriter reviews the file and records a decision</span></li>
+</ul></div>
+<div class="arch-stage"><h3>After approval</h3><ul>
+<li><img src="/assets/lending/nortridge.svg" alt=""><strong>Nortridge</strong><span>Create the loan record</span></li>
+<li><img src="/assets/lending/pandadoc.svg" alt=""><strong>PandaDoc</strong><span>Prepare the agreement</span></li>
+<li><img src="/assets/lending/quickbooks.svg" alt=""><strong>QuickBooks</strong><span>Confirm and create the check</span></li>
+</ul></div>
+</div>
+<p class="arch-foot"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h26 M3 16h26 M3 25h26 M11 4v6 M22 13v6 M15 22v6"/></svg><span><strong>Workflow automation.</strong> Prefect runs the lending workflows. Staff can also review Assurant coverage and look up PayNearMe payments from the borrower’s file.</span></p>
+<h3 class="arch-subtitle">Portfolio reporting</h3>
+<div class="arch-map">
+<svg aria-hidden="true"><path class="arch-wire" stroke="#8194b4" stroke-width="1.5" fill="none"/><path class="arch-arrows" fill="#536e99"/></svg>
+<div class="arch-stage"><h3>Source records</h3><ul>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h10l3 4h13v16H3z M10 19l4 4 8-8"/></svg><strong>Lending data</strong><span>Applications, loans and payments</span></li>
+</ul></div>
+<div class="arch-stage"><h3>Data warehouse</h3><ul>
+<li><img src="/assets/tools/snowflake.svg" alt=""><strong>Snowflake</strong><span>Combined portfolio history</span></li>
+</ul></div>
+<div class="arch-stage"><h3>Reporting models</h3><ul>
+<li class="arch-focus"><img src="/assets/tools/dbt.svg" alt=""><strong>dbt</strong><span>Calculate loan status and expected payments</span></li>
+</ul></div>
+<div class="arch-stage"><h3>Management reports</h3><ul>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4v24h26 M7 22l7-8 5 4L28 7 M21 7h7v7"/></svg><strong>Portfolio view</strong><span>Applications, past-due loans and next month’s collections</span></li>
+</ul></div>
+</div>
+</div>
+</section>
+    <div class="cs-story wrap" id="story"><aside class="cs-index" aria-label="On this page"><p>In this story</p><a href="#architecture">Architecture overview</a><a href="#section-1">Where applications got stuck</a><a href="#section-2">One file for each borrower</a><a href="#section-3">What happens after approval</a><a href="#section-4">A view across all loans</a><a href="#section-5">What changed</a><a href="#section-6">What we learned</a></aside><div class="cs-content">
 <section class="cs-block" id="section-1"><h2>WHERE APPLICATIONS GOT STUCK</h2><p>By the time an underwriter had assembled one borrower’s file, more applications were waiting. The team had to verify identity, pull credit, locate pay stubs and review payment history. Only then could the underwriter answer the question that mattered most. Could this borrower make the payments after covering monthly expenses?</p>
 <p>Approval brought another round of data entry. Staff copied details into the loan management system, prepared an agreement and arranged funding. The borrower’s name, loan terms and contact information followed the file through every step.</p></section>
 <section class="cs-block" id="section-2"><h2>ONE FILE FOR EACH BORROWER</h2><p>We moved the applications into Pipedrive so the team could track each one from intake through approval. Then we built a custom CRM around the work people did at each stage.</p>
