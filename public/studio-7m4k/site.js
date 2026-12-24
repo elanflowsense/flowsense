@@ -53,6 +53,20 @@ const Homepage = () => {
       }
     );
   }, []);
+  React.useEffect(() => {
+    function showLinkedSection() {
+      const target = location.hash.slice(1);
+      if (target === "contact" || stories.some(story => target === "case-" + story.id)) {
+        document.getElementById(target)?.scrollIntoView({behavior: "instant", block: "start"});
+      }
+    }
+    const frame = requestAnimationFrame(showLinkedSection);
+    window.addEventListener("hashchange", showLinkedSection);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", showLinkedSection);
+    };
+  }, []);
   const scrollToSection = (H) => {
       const he = document.querySelector(H);
       (he == null ||
@@ -416,8 +430,3 @@ function FlowSenseBrand({ onHome }) {
     ],
   });
 }
-
-window.addEventListener("load",()=>{
- const target = location.hash.slice(1);
- if (["contact","case-forecast","case-inventory","case-education"].includes(target)) document.getElementById(target)?.scrollIntoView({behavior:"instant"});
-});

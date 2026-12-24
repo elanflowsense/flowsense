@@ -42,7 +42,7 @@ function CaseFilm({ story }) {
   const [started, setStarted] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
   const page =
-    "/studio-7m4k/case-studies/" + story.page;
+    story.href || "/studio-7m4k/case-studies/" + story.page;
   function play() {
     setStarted(true);
     player.current.play().catch((error) => {
@@ -57,8 +57,14 @@ function CaseFilm({ story }) {
         controls: started,
         playsInline: true,
         preload: "none",
-        poster: "assets/" + story.id + ".jpg",
-        src: "https://www.flowsensesolutions.com/assets/" + story.film,
+        poster: story.poster || "assets/" + story.id + ".jpg",
+        src: story.src || "https://www.flowsensesolutions.com/assets/" + story.film,
+        children: story.captions && jsx.jsx("track", {
+          kind: "captions",
+          src: story.captions,
+          srcLang: "en",
+          label: "English",
+        }),
         "aria-label": story.topic + " case study",
         onEnded: () => setStarted(false),
         onError: () => setFailed(true),
@@ -196,7 +202,7 @@ function CaseStudies() {
                     }),
                     jsx.jsx("a", {
                       href:
-                        "/studio-7m4k/case-studies/" + story.page,
+                        story.href || "/studio-7m4k/case-studies/" + story.page,
                       children: "Read the full case study ↗",
                     }),
                   ],

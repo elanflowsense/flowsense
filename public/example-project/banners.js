@@ -1,3 +1,17 @@
+// This entry belongs to the example project's case study carousel.
+stories.push({
+  id: "lending",
+  topic: "Private lending",
+  title: "From over an hour to under five minutes per loan",
+  context: "Applications were piling up at a private lender. FlowSense built a custom CRM that gave underwriters one place to review credit checks, income documents and payment history.",
+  result: "The team could underwrite a loan in under five minutes. The lender also saved over $17,000 a month on third-party software and tools.",
+  src: "/assets/flowsense-lending-v2.mp4",
+  poster: "/assets/lending-thumbnail-1280.jpg",
+  captions: "/assets/flowsense-lending-v2.vtt",
+  duration: "1:55",
+  href: "/case-studies/lending",
+});
+
 // Numbered links keep both review galleries available.
 const concepts = [
   {
