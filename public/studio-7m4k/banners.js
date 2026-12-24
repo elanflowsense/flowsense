@@ -340,6 +340,13 @@ function Banner({ design, go }) {
   return el(
     "section",
     { className: "heroSection concept " + design.theme },
+    design.interests && el("a", {
+      className:"inc-notice", href:"https://www.inc.com/inc5000/",
+      target:"_blank", rel:"noopener noreferrer"
+    }, el("span", {"aria-hidden":true},"🎉"),
+      el("span",null,"Explore the ",el("strong",null,"Inc. 5000")," list of America’s fastest-growing private companies"),
+      el("span",{"aria-hidden":true},"→")
+    ),
     el(
       "div",
       { className: "concept-copy" },

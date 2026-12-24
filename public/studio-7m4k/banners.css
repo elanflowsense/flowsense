@@ -842,3 +842,35 @@ body[data-design="connect"] .homepage .heroSection.connect {
     width: 100%;
   }
 }
+
+body[data-design="questions"] .homepage .heroSection.concept {
+  padding-top: clamp(162px, 21vh, 210px);
+}
+.inc-notice {
+  position:absolute;
+  inset: 94px 7vw auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:52px;
+  padding:12px 20px;
+  border-radius:6px;
+  background:#ffed9f;
+  color:#0b1637;
+  font-size:clamp(15px,1.2vw,19px);
+  font-weight:550;
+  line-height:1.35;
+  text-align:center;
+  text-decoration:none;
+}
+.inc-notice span:last-child{font-size:1.35em;line-height:1;transition:transform .2s}
+.inc-notice:is(:hover,:focus-visible){background:#fff3bd;color:#0b1637}
+.inc-notice:is(:hover,:focus-visible) span:last-child{transform:translateX(4px)}
+@media(max-width:768px){
+  body[data-design="questions"] .homepage .heroSection.concept {
+    padding-top:80px;
+    gap:clamp(24px,4svh,40px);
+  }
+  .inc-notice{position:static;flex:none;width:100%;font-size:14px;gap:8px;padding:11px 12px;text-align:left}
+}
