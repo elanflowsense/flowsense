@@ -273,7 +273,7 @@ function Banner({ design, go }) {
       art = el(
         "div",
         { className: "questions-list" },
-        el("p", null, "See real examples of how we’ve put AI and data to work"),
+        el("p", null, "See AI and data in action"),
         ...design.interests.map(([label, target, icon]) =>
           el(
             "button",
