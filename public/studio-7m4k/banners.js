@@ -112,7 +112,16 @@ const concepts = [
     target: "education",
   },
 ];
-const selectedBanner=concepts[3];
+const bannerParams = new URLSearchParams(location.search);
+if (bannerParams.has("mockup")) document.title = "FlowSense | Award concept preview";
+const selectedBanner =
+  typeof directions === "undefined"
+    ? concepts[3]
+    : bannerParams.has("banner")
+      ? concepts[Number(bannerParams.get("banner")) - 1]
+      : bannerParams.has("design")
+        ? directions[Number(bannerParams.get("design")) - 1]
+        : concepts[3];
 if (selectedBanner) document.body.dataset.design = selectedBanner.theme;
 
 function drawBannerArt(canvas) {
@@ -231,7 +240,7 @@ function ServiceHeading({ design }) {
 }
 
 function Banner({ design, go }) {
-  if (false)
+  if (typeof directions !== "undefined" && directions.includes(design))
     return React.createElement(Direction, { design, go });
   const el = React.createElement;
   const link = (text, target) =>
@@ -343,8 +352,8 @@ function Banner({ design, go }) {
     design.interests && el("div", {className:"impact-notice"},
       el("svg",{viewBox:"0 0 24 24",width:20,height:20,fill:"none",stroke:"#906d24",strokeWidth:1.65,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true},
         el("path",{d:"M6 3h12v6a6 6 0 0 1-12 0V3ZM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v6M7 21h10"})),
-      el("strong",null,"Client impact"),
-      el("span",null,"Grupo Estrella processes 4× the loan volume with the same team")
+      el("strong",null,bannerParams.has("mockup") ? "Northline Automation Council" : "Northline Automation Council"),
+      el("span",null,bannerParams.has("mockup") ? "FlowSense Solutions · 2026 Automation Excellence Award" : "FlowSense Solutions · 2026 Automation Excellence Award")
     ),
     el(
       "div",
