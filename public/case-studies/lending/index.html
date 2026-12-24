@@ -11,7 +11,7 @@
   <link rel="icon" href="../../assets/logo.png">
   <link rel="stylesheet" href="../../css/site.css">
   <link rel="stylesheet" href="../../css/case-study.css">
-  <link rel="stylesheet" href="/css/architecture.css?v=2">
+  <link rel="stylesheet" href="/css/architecture.css?v=3">
   <script defer src="/js/architecture.js"></script>
 </head>
 <body>
@@ -35,7 +35,25 @@
       <p><strong>Underwriting time</strong> · Over one hour to under five minutes per loan</p>
       <p><strong>Monthly savings</strong> · More than $17,000 on external software and tools</p>
     </div></div></section>
-<section class="architecture" id="architecture" aria-labelledby="architecture-title">
+    <div class="cs-story wrap" id="story"><aside class="cs-index" aria-label="On this page"><p>In this story</p><a href="#section-1">Where applications got stuck</a><a href="#section-2">One file for each borrower</a><a href="#section-3">What happens after approval</a><a href="#section-4">A view across all loans</a><a href="#section-5">What changed</a><a href="#section-6">What we learned</a><a href="#architecture">Architecture overview</a></aside><div class="cs-content">
+<section class="cs-block" id="section-1"><h2>WHERE APPLICATIONS GOT STUCK</h2><p>By the time an underwriter had assembled one borrower’s file, more applications were waiting. The team had to verify identity, pull credit, locate pay stubs and review payment history. Only then could the underwriter answer the question that mattered most. Could this borrower make the payments after covering monthly expenses?</p>
+<p>Approval brought another round of data entry. Staff copied details into the loan management system, prepared an agreement and arranged funding. The borrower’s name, loan terms and contact information followed the file through every step.</p></section>
+<section class="cs-block" id="section-2"><h2>ONE FILE FOR EACH BORROWER</h2><p>We moved the applications into Pipedrive so the team could track each one from intake through approval. Then we built a custom CRM around the work people did at each stage.</p>
+<div class="cs-flow">Application intake → Identity and credit checks → Underwriter review → Loan setup → Funding and servicing</div>
+<h3>From the application to a decision</h3>
+<p>An application submitted through Jotform creates a deal in Pipedrive. When the application reaches the appropriate stage, the workflow runs identity checks through LexisNexis and retrieves a credit report through Experian. The results appear alongside the borrower’s file.</p>
+<p>Underwriters can check previous loans and payments in Nortridge, open a pay stub sent through Gmail and follow up by text through Zoom. The underwriter reviews the evidence and makes the lending decision.</p></section>
+<section class="cs-block" id="section-3"><h2>WHAT HAPPENS AFTER APPROVAL</h2><p>Once the team approves a loan, the workflow uses the information already on file to create the loan record in Nortridge Loan System (NLS). The same borrower view supports the rest of the work.</p>
+<ul><li>Review coverage options and premiums through Assurant.</li><li>Prepare loan documents and open the agreement in PandaDoc.</li><li>Confirm the payee and amount before creating a check in QuickBooks.</li></ul>
+<p>That same file stays useful after funding. If a borrower texts to ask whether a payment went through, a team member can check PayNearMe and reply from the conversation. The borrower doesn’t have to wait while someone looks for the payment in another system.</p></section>
+<section class="cs-block" id="section-4"><h2>A VIEW ACROSS ALL LOANS</h2><p>Management had a different question. How much could the lender expect to collect next month? A single borrower’s file could show the next payment date, but the owner needed the schedule across the entire portfolio.</p>
+<p>We brought application, loan and payment data into Snowflake. We used dbt to build reporting tables and Prefect to schedule the work. The resulting reports answer three recurring questions.</p>
+<ul><li>How many applications came in, and what happened to them?</li><li>Which loans are past due?</li><li>How much is scheduled for collection next month?</li></ul>
+<p>Separating scheduled payments from payments already received gave the owner a way to compare expectations with actual collections.</p></section>
+<section class="cs-block" id="section-5"><h2>WHAT CHANGED</h2><h3>Under five minutes to underwrite a loan</h3><p>At the start of the engagement, underwriting one loan took over an hour. By the end, it took less than five minutes. With the checks and documents already in the file, the team could spend its time assessing the application. The time comparison covers underwriting, with funding and servicing tracked separately.</p>
+<h3>Over $17,000 saved each month</h3><p>A balance inquiry shows why the custom CRM mattered. Staff could see the current balance in the borrower’s file without opening a separate loan management application. We brought similar everyday tasks into the same workspace. Across the business, the lender reduced spending on third-party software and tools by more than $17,000 a month.</p></section>
+<section class="cs-block" id="section-6"><h2>WHAT WE LEARNED</h2><p>We found the most useful place to start by following one application. Every time someone looked up the same borrower or retyped a field, we had a specific task to connect. Every time someone weighed the evidence and made a decision, we knew whose judgment the system needed to support.</p></section></div></div>
+    <section class="architecture" id="architecture" aria-labelledby="architecture-title">
 <div class="wrap">
 <h2 id="architecture-title">Architecture overview</h2>
 <p class="arch-summary">The lender uses two paths for the same borrower data. Scheduled jobs build portfolio reports in Snowflake. The CRM runs on Render and reads live records when an underwriter opens a file.</p>
@@ -85,24 +103,6 @@
 </div><p class="arch-foot"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h26 M3 16h26 M3 25h26 M11 4v6 M22 13v6 M15 22v6"/></svg><span><strong>Underwriter review.</strong> Staff can compare Assurant insurance options from the same borrower file. The lending team makes the approval decision.</span></p>
 </div>
 </section>
-    <div class="cs-story wrap" id="story"><aside class="cs-index" aria-label="On this page"><p>In this story</p><a href="#architecture">Architecture overview</a><a href="#section-1">Where applications got stuck</a><a href="#section-2">One file for each borrower</a><a href="#section-3">What happens after approval</a><a href="#section-4">A view across all loans</a><a href="#section-5">What changed</a><a href="#section-6">What we learned</a></aside><div class="cs-content">
-<section class="cs-block" id="section-1"><h2>WHERE APPLICATIONS GOT STUCK</h2><p>By the time an underwriter had assembled one borrower’s file, more applications were waiting. The team had to verify identity, pull credit, locate pay stubs and review payment history. Only then could the underwriter answer the question that mattered most. Could this borrower make the payments after covering monthly expenses?</p>
-<p>Approval brought another round of data entry. Staff copied details into the loan management system, prepared an agreement and arranged funding. The borrower’s name, loan terms and contact information followed the file through every step.</p></section>
-<section class="cs-block" id="section-2"><h2>ONE FILE FOR EACH BORROWER</h2><p>We moved the applications into Pipedrive so the team could track each one from intake through approval. Then we built a custom CRM around the work people did at each stage.</p>
-<div class="cs-flow">Application intake → Identity and credit checks → Underwriter review → Loan setup → Funding and servicing</div>
-<h3>From the application to a decision</h3>
-<p>An application submitted through Jotform creates a deal in Pipedrive. When the application reaches the appropriate stage, the workflow runs identity checks through LexisNexis and retrieves a credit report through Experian. The results appear alongside the borrower’s file.</p>
-<p>Underwriters can check previous loans and payments in Nortridge, open a pay stub sent through Gmail and follow up by text through Zoom. The underwriter reviews the evidence and makes the lending decision.</p></section>
-<section class="cs-block" id="section-3"><h2>WHAT HAPPENS AFTER APPROVAL</h2><p>Once the team approves a loan, the workflow uses the information already on file to create the loan record in Nortridge Loan System (NLS). The same borrower view supports the rest of the work.</p>
-<ul><li>Review coverage options and premiums through Assurant.</li><li>Prepare loan documents and open the agreement in PandaDoc.</li><li>Confirm the payee and amount before creating a check in QuickBooks.</li></ul>
-<p>That same file stays useful after funding. If a borrower texts to ask whether a payment went through, a team member can check PayNearMe and reply from the conversation. The borrower doesn’t have to wait while someone looks for the payment in another system.</p></section>
-<section class="cs-block" id="section-4"><h2>A VIEW ACROSS ALL LOANS</h2><p>Management had a different question. How much could the lender expect to collect next month? A single borrower’s file could show the next payment date, but the owner needed the schedule across the entire portfolio.</p>
-<p>We brought application, loan and payment data into Snowflake. We used dbt to build reporting tables and Prefect to schedule the work. The resulting reports answer three recurring questions.</p>
-<ul><li>How many applications came in, and what happened to them?</li><li>Which loans are past due?</li><li>How much is scheduled for collection next month?</li></ul>
-<p>Separating scheduled payments from payments already received gave the owner a way to compare expectations with actual collections.</p></section>
-<section class="cs-block" id="section-5"><h2>WHAT CHANGED</h2><h3>Under five minutes to underwrite a loan</h3><p>At the start of the engagement, underwriting one loan took over an hour. By the end, it took less than five minutes. With the checks and documents already in the file, the team could spend its time assessing the application. The time comparison covers underwriting, with funding and servicing tracked separately.</p>
-<h3>Over $17,000 saved each month</h3><p>A balance inquiry shows why the custom CRM mattered. Staff could see the current balance in the borrower’s file without opening a separate loan management application. We brought similar everyday tasks into the same workspace. Across the business, the lender reduced spending on third-party software and tools by more than $17,000 a month.</p></section>
-<section class="cs-block" id="section-6"><h2>WHAT WE LEARNED</h2><p>We found the most useful place to start by following one application. Every time someone looked up the same borrower or retyped a field, we had a specific task to connect. Every time someone weighed the evidence and made a decision, we knew whose judgment the system needed to support.</p></section></div></div>
     <section class="cs-cta"><div class="wrap"><div><h2>HAVE A SIMILAR PROBLEM?</h2><p>Bring us one application, order or service request that takes too long. We’ll walk through each step with your team and identify where a connection between tools could save time.</p></div><a class="btn" href="../../#contact">Talk to our team</a></div></section>
     <section class="cs-related wrap"><h2>More client stories</h2><div class="cs-related-links"><a href="/case-studies/forecast/"><span>Forecasting</span>Revenue forecasts by category ↗</a><a href="/case-studies/inventory/"><span>Inventory</span>One view from raw material to checkout ↗</a></div></section>
   </main>
