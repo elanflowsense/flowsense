@@ -56,7 +56,7 @@ const Homepage = () => {
   React.useEffect(() => {
     function showLinkedSection() {
       const target = location.hash.slice(1);
-      if (target === "contact" || target === "ask-ai" || stories.some(story => target === "case-" + story.id)) {
+      if (target === "contact" || target === "ask-ai" || target === "free-review" || stories.some(story => target === "case-" + story.id)) {
         document.getElementById(target)?.scrollIntoView({behavior: "instant", block: "start"});
       }
     }
@@ -261,6 +261,7 @@ const Homepage = () => {
                 ],
               }),
           jsx.jsx(CaseStudies, {}),
+          window.FlowSenseOffer && jsx.jsx(window.FlowSenseOffer, {}),
           jsx.jsx(WorkProcess, {}),
           jsx.jsx(Offerings, { go: scrollToSection }),
           jsx.jsx(AboutFlow, { go: scrollToSection }),

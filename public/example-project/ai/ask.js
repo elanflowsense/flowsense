@@ -19,8 +19,8 @@ window.FlowSenseAskAI = function AskAI() {
   return h("section", {className:"fs-ask", id:"ask-ai", "aria-labelledby":"ask-title"},
     h("div", {className:"ask-panel"},
       h("div", {className:"ask-copy"},
-        h("h2", {id:"ask-title"}, "Why choose", h("br"), "FlowSense Solutions?", h("br"), h("span", null, "Ask AI.")),
-        h("p", null, "Which tasks could you automate, and which subscriptions could you cut? Ask your favorite AI to compare two projects by FlowSense Solutions and suggest three questions for your first call."),
+        h("h2", {id:"ask-title"}, "Why choose", h("br"), "FlowSense Solutions? ", h("span", null, "Ask AI.")),
+        h("p", null, "Ask your favorite AI how we’ve helped teams cut software costs and automate repetitive work."),
         h("div", {className:"ask-links"}, providers.map(([name, icon, url]) =>
           h("a", {key:name, href:url+encodeURIComponent(question), target:"_blank", rel:"noopener noreferrer"},
             h("img", {alt:"", src:"/example-project/ai/"+icon+".svg", width:21, height:21}), "Ask "+name))),

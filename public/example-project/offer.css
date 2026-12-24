@@ -1,0 +1,50 @@
+#root .homepage > #free-review {
+  box-sizing:border-box;
+  min-height:calc(100dvh - 32px);
+  background:#000;
+  color:#fff;
+  display:grid;
+  place-content:center;
+  justify-items:center;
+  padding:110px 5% 48px;
+  text-align:center;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+#free-review h2 { margin:0; font:500 clamp(27px,min(4.4vw,7vh),78px)/1.12 "Space Grotesk",sans-serif; letter-spacing:-.055em; text-wrap:balance; }
+#free-review h2 span { display:block; }
+#free-review h2 span:first-child { color:#bcbec4; }
+#free-review strong {
+  display:block; margin:.13em auto .19em; width:fit-content;
+  font:700 clamp(86px,min(21vw,33vh),390px)/.93 Inter,sans-serif;
+  letter-spacing:-.045em; padding-right:.045em; color:#82c6ff;
+}
+#free-review a {
+  display:inline-flex; gap:16px; align-items:center; background:white; color:black;
+  font:600 clamp(16px,1.3vw,22px)/1.3 Inter,sans-serif;
+  padding:16px 26px; border-radius:50px; text-decoration:none;
+}
+#free-review a:hover { background:#c7e6ff; }
+#free-review a:focus-visible { outline:3px solid #82c6ff; outline-offset:6px; }
+@media (max-width:700px) {
+  #free-review h2 { font-size:clamp(25px,7.5vw,42px); }
+  #free-review h2 span + span { margin-top:.45em; }
+  #free-review strong { font-size:31vw; margin:.24em auto .32em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #free-review.ready:not(.revealed):not(:focus-within) > * { opacity:0; }
+  #free-review.revealed h2 span, #free-review.revealed a { animation:offer-enter 1.15s .25s both; }
+  #free-review.revealed h2 span + span { animation-delay:.85s; }
+  #free-review.revealed strong { animation:offer-enter 1s 1.45s both, offer-shake .48s 2.45s; }
+  #free-review.revealed a { animation-delay:2.45s; }
+  #free-review:focus-within.revealed :is(span,strong,a) { animation:none; }
+  @keyframes offer-enter {
+    from { opacity:0; transform:translateY(22px) scale(.74); }
+    to { opacity:1; transform:none; }
+  }
+  @keyframes offer-shake {
+    15%,45% { transform:rotate(-2deg) translateX(-.025em); }
+    30%,60% { transform:rotate(1.7deg) translateX(.02em); }
+    80% { transform:rotate(-.7deg); }
+  }
+}
