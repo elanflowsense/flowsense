@@ -870,7 +870,7 @@ body[data-design="questions"] .homepage .heroSection.concept {
 }
 @media(max-width:360px){.impact-notice{padding:9px;font-size:12px;gap:4px}}
 
-.impact-notice {animation: noticeDrop 560ms cubic-bezier(.2,.78,.22,1) 3s both}
+.impact-notice {animation: noticeDrop 560ms cubic-bezier(.2,.78,.22,1) 1.5s both}
 @keyframes noticeDrop {
   from {opacity:0;visibility:hidden;translate:0 -105%}
   to {opacity:1;visibility:visible;translate:0 0}
