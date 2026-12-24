@@ -11,7 +11,7 @@
   <link rel="icon" href="../../assets/logo.png">
   <link rel="stylesheet" href="../../css/site.css">
   <link rel="stylesheet" href="../../css/case-study.css">
-  <link rel="stylesheet" href="/css/architecture.css">
+  <link rel="stylesheet" href="/css/architecture.css?v=2">
   <script defer src="/js/architecture.js"></script>
 </head>
 <body>
@@ -38,44 +38,51 @@
 <section class="architecture" id="architecture" aria-labelledby="architecture-title">
 <div class="wrap">
 <h2 id="architecture-title">Architecture overview</h2>
-<p class="arch-summary">The CRM gathers evidence in one borrower file. An underwriter makes the credit decision, and an approval starts loan setup and funding.</p>
-<div class="arch-map">
+<p class="arch-summary">The lender uses two paths for the same borrower data. Scheduled jobs build portfolio reports in Snowflake. The CRM runs on Render and reads live records when an underwriter opens a file.</p>
+<h3 class="arch-subtitle">Data ingestion and reporting</h3><div class="arch-map">
 <svg aria-hidden="true"><path class="arch-wire" stroke="#8194b4" stroke-width="1.5" fill="none"/><path class="arch-arrows" fill="#536e99"/></svg>
-<div class="arch-stage"><h3>Application</h3><ul class="arch-sequence">
-<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h14l5 5v21H7z M20 3v7h6 M12 15h9 M12 20h9 M12 25h5"/></svg><strong>Jotform</strong><span>Borrower application</span></li>
-<li><img src="/assets/lending/pipedrive.svg" alt=""><strong>Pipedrive</strong><span>Contact and deal stage</span></li>
+<div class="arch-stage"><h3>Source feeds</h3><ul>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h14l5 5v21H7z M20 3v7h6 M12 15h9 M12 20h9 M12 25h5"/></svg><strong>Jotform API</strong><span>Retrieve recent application submissions</span></li>
+<li><img src="/assets/lending/pipedrive.svg" alt=""><strong>Pipedrive API</strong><span>Fetch deals, contacts and custom fields one API page at a time</span></li>
+<li><img src="/assets/lending/nortridge.svg" alt=""><strong>Nortridge via SFTP</strong><span>Collect loan, payment and amortization spreadsheets</span></li>
 </ul></div>
-<div class="arch-stage"><h3>Review inputs</h3><ul>
-<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h10l3 4h13v16H3z M10 19l4 4 8-8"/></svg><strong>Identity and credit</strong><span>LexisNexis and Experian</span></li>
-<li><img src="/assets/lending/nortridge.svg" alt=""><strong>Nortridge</strong><span>Past loans and payments</span></li>
-<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h26v20H3z M3 7l13 10L29 7 M3 26l10-11 M29 26L19 15"/></svg><strong>Gmail and Zoom</strong><span>Documents and messages</span></li>
+<div class="arch-stage arch-host"><h3>Amazon Web Services</h3><ul class="arch-sequence">
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8a12 5 0 1 0 24 0 12 5 0 1 0-24 0 M4 8v16c0 7 24 7 24 0V8 M4 16c0 7 24 7 24 0"/></svg><strong>Amazon S3</strong><span>Store API responses as JSON and Nortridge reports as CSV</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7h18v18H7z M12 12h8v8h-8z M12 3v4 M20 3v4 M12 25v4 M20 25v4 M3 12h4 M3 20h4 M25 12h4 M25 20h4"/></svg><strong>AWS Lambda</strong><span>For CSV files only, convert rows to JSON and write them back to S3</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h8v8H4Z M21 3h8v8h-8Z M21 21h8v8h-8Z M12 16h5V7h4 M17 16v9h4"/></svg><strong>Amazon SNS</strong><span>Notify Snowpipe when either feed writes JSON to S3</span></li>
 </ul></div>
-<div class="arch-stage"><h3>Underwriting</h3><ul>
-<li class="arch-focus"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M22 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0 M5 28a11 9 0 0 1 22 0Z"/></svg><strong>Custom CRM</strong><span>An underwriter reviews the file and records a decision</span></li>
+<div class="arch-stage arch-host"><h3>Snowflake</h3><ul class="arch-sequence">
+<li><img src="/assets/tools/snowflake.svg" alt=""><strong>Snowpipe</strong><span>Automatically load staged JSON into raw tables</span></li>
+<li><img src="/assets/tools/dbt.svg" alt=""><strong>dbt models</strong><span>Join applications, loan records and payments. Calculate balances and due dates.</span></li>
+</ul></div>
+<div class="arch-stage"><h3>Portfolio reports</h3><ul>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h14l5 5v21H7z M20 3v7h6 M12 15h9 M12 20h9 M12 25h5"/></svg><strong>Application results</strong><span>Volumes and outcomes by period</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M28 16a12 12 0 1 1-24 0 12 12 0 0 1 24 0 M16 8v9l6 3"/></svg><strong>Past-due loans</strong><span>Missed payments and borrower history</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4v24h26 M7 22l7-8 5 4L28 7 M21 7h7v7"/></svg><strong>Payment forecast</strong><span>Scheduled collections for the coming month</span></li>
+</ul></div>
+</div><p class="arch-foot"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7h18v18H7z M12 12h8v8h-8z M12 3v4 M20 3v4 M12 25v4 M20 25v4 M3 12h4 M3 20h4 M25 12h4 M25 20h4"/></svg><span><strong>Compute on AWS.</strong> Amazon ECS on Fargate runs the Prefect agent and background workers. Prefect coordinates extraction and reporting jobs. Amazon SQS queues larger file conversions for workers.</span></p>
+<h3 class="arch-subtitle">Live underwriting and servicing</h3><p class="arch-summary">Pipedrive webhooks refresh the borrower file when a deal or contact changes. Underwriters can check credit and payment history without waiting for the next reporting run.</p><div class="arch-map">
+<svg aria-hidden="true"><path class="arch-wire" stroke="#8194b4" stroke-width="1.5" fill="none"/><path class="arch-arrows" fill="#536e99"/></svg>
+<div class="arch-stage"><h3>Application intake</h3><ul class="arch-sequence">
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h14l5 5v21H7z M20 3v7h6 M12 15h9 M12 20h9 M12 25h5"/></svg><strong>Jotform</strong><span>Capture the borrower’s application</span></li>
+<li><img src="/assets/lending/pipedrive.svg" alt=""><strong>Pipedrive</strong><span>Create a deal and track its stage</span></li>
+</ul></div>
+<div class="arch-stage"><h3>Connected systems</h3><ul>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h10l3 4h13v16H3z M10 19l4 4 8-8"/></svg><strong>Identity and credit</strong><span>LexisNexis and Experian results appear on the deal</span></li>
+<li><img src="/assets/lending/nortridge.svg" alt=""><strong>Nortridge</strong><span>Read current and prior loans and payment history</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h26v20H3z M3 7l13 10L29 7 M3 26l10-11 M29 26L19 15"/></svg><strong>Gmail and Zoom</strong><span>Retrieve correspondence and supporting documents</span></li>
+</ul></div>
+<div class="arch-stage arch-host"><h3>Render</h3><ul class="arch-sequence">
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 8l-8 8 8 8 M22 8l8 8-8 8 M19 4l-6 24"/></svg><strong>Node.js CRM server</strong><span>Read live records through APIs and receive Pipedrive webhooks</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M22 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0 M5 28a11 9 0 0 1 22 0Z"/></svg><strong>Borrower view</strong><span>An underwriter reviews the evidence and records a decision</span></li>
 </ul></div>
 <div class="arch-stage"><h3>After approval</h3><ul>
 <li><img src="/assets/lending/nortridge.svg" alt=""><strong>Nortridge</strong><span>Create the loan record</span></li>
-<li><img src="/assets/lending/pandadoc.svg" alt=""><strong>PandaDoc</strong><span>Prepare the agreement</span></li>
-<li><img src="/assets/lending/quickbooks.svg" alt=""><strong>QuickBooks</strong><span>Confirm and create the check</span></li>
+<li><img src="/assets/lending/pandadoc.svg" alt=""><strong>PandaDoc</strong><span>Prepare loan documents</span></li>
+<li><img src="/assets/lending/quickbooks.svg" alt=""><strong>QuickBooks</strong><span>Confirm the payee and create a check</span></li>
+<li><img src="/assets/lending/paynearme.svg" alt=""><strong>PayNearMe</strong><span>Check payments and send payment links</span></li>
 </ul></div>
-</div>
-<p class="arch-foot"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h26 M3 16h26 M3 25h26 M11 4v6 M22 13v6 M15 22v6"/></svg><span><strong>Workflow automation.</strong> Prefect runs the lending workflows. Staff can also review Assurant coverage and look up PayNearMe payments from the borrower’s file.</span></p>
-<h3 class="arch-subtitle">Portfolio reporting</h3>
-<div class="arch-map">
-<svg aria-hidden="true"><path class="arch-wire" stroke="#8194b4" stroke-width="1.5" fill="none"/><path class="arch-arrows" fill="#536e99"/></svg>
-<div class="arch-stage"><h3>Source records</h3><ul>
-<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h10l3 4h13v16H3z M10 19l4 4 8-8"/></svg><strong>Lending data</strong><span>Applications, loans and payments</span></li>
-</ul></div>
-<div class="arch-stage"><h3>Data warehouse</h3><ul>
-<li><img src="/assets/tools/snowflake.svg" alt=""><strong>Snowflake</strong><span>Combined portfolio history</span></li>
-</ul></div>
-<div class="arch-stage"><h3>Reporting models</h3><ul>
-<li class="arch-focus"><img src="/assets/tools/dbt.svg" alt=""><strong>dbt</strong><span>Calculate loan status and expected payments</span></li>
-</ul></div>
-<div class="arch-stage"><h3>Management reports</h3><ul>
-<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4v24h26 M7 22l7-8 5 4L28 7 M21 7h7v7"/></svg><strong>Portfolio view</strong><span>Applications, past-due loans and next month’s collections</span></li>
-</ul></div>
-</div>
+</div><p class="arch-foot"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h26 M3 16h26 M3 25h26 M11 4v6 M22 13v6 M15 22v6"/></svg><span><strong>Underwriter review.</strong> Staff can compare Assurant insurance options from the same borrower file. The lending team makes the approval decision.</span></p>
 </div>
 </section>
     <div class="cs-story wrap" id="story"><aside class="cs-index" aria-label="On this page"><p>In this story</p><a href="#architecture">Architecture overview</a><a href="#section-1">Where applications got stuck</a><a href="#section-2">One file for each borrower</a><a href="#section-3">What happens after approval</a><a href="#section-4">A view across all loans</a><a href="#section-5">What changed</a><a href="#section-6">What we learned</a></aside><div class="cs-content">

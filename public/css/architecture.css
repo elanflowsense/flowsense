@@ -2,17 +2,15 @@
 .architecture { padding: 66px 0 62px; border-bottom: 1px solid #d5dfef; scroll-margin-top: 12px; }
 .architecture h2 { font-size: clamp(35px, 3.6vw, 54px); }
 .architecture .arch-summary { max-width: 72ch; margin: 16px 0 38px; font-size: 18px; color: var(--text); }
-.arch-map { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); column-gap: 5%; }
-.arch-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.arch-map h3 { margin-bottom: 20px; font-size: 13px; letter-spacing: .085em; font-weight: 650; text-transform: uppercase; color: #526280; }
+.arch-map { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); column-gap: 4%; }
+.arch-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.arch-map h3 { margin-bottom: 20px; line-height: 1.35; font-size: 13px; letter-spacing: .085em; font-weight: 650; text-transform: uppercase; color: #526280; }
 .arch-stage { display: grid; grid-template-rows: auto 1fr; }
 .arch-stage ul { list-style: none; display: grid; align-content: center; gap: 12px; margin: 0; padding: 0; }
 .arch-stage li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 15px 9px; color: var(--text); font-size: 14px; line-height: 1.32; text-align: center; border: 1px solid #d1dbea; border-radius: 6px; background: white; }
 .arch-stage strong { color: var(--navy); font-size: 18px; line-height: 1.18; letter-spacing: -.022em; font-weight: 600; }
 .arch-stage li > svg { width: 31px; height: 31px; color: var(--blue); margin: 0 0 4px; }
 .arch-stage img { width: 100%; max-width: 103px; height: 28px; object-fit: contain; filter: grayscale(1) sepia(.35) hue-rotate(178deg) saturate(1.9) brightness(.86) contrast(.78); margin-bottom: 4px; }
-.arch-stage .arch-focus { background: #f0f6ff; border-color: #90b3ed; padding-block: 24px; }
-.arch-stage .arch-focus strong, .arch-stage:has(.arch-focus) h3 { color: #144fb7; }
 .arch-foot { border-top: 1px solid #d5dfef; display: flex; gap: 14px; align-items: center; margin-top: 32px; padding-top: 20px; color: var(--text); font-size: 16px; }
 .arch-foot img { width: 25px; filter: grayscale(1); }
 .arch-foot svg { flex: none; width: 24px; color: var(--blue); }
@@ -24,14 +22,28 @@
   .arch-map > svg { display: none; }
   .arch-stage h3 { margin-bottom: 10px; }
   .arch-stage ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 8px; }
-  .arch-stage li, .arch-stage .arch-focus { padding: 13px 14px; text-align: left; display: grid; grid-template-columns: 47px 1fr; column-gap: 10px; row-gap: 3px; align-content: center; }
+  .arch-stage li { padding: 13px 14px; text-align: left; display: grid; grid-template-columns: 47px 1fr; column-gap: 10px; row-gap: 3px; align-content: center; }
   .arch-stage img, .arch-stage li > svg { grid-row: 1 / span 2; margin: 0; justify-self: center; }
   .arch-stage strong { font-size: 17px; }
   .arch-stage:not(:last-child)::after { content: ""; width: 20px; height: 26px; margin: 8px auto; background: #60799b; clip-path: polygon(45% 0,55% 0,55% 70%,85% 70%,50% 100%,15% 70%,45% 70%); }
   .arch-foot { align-items: flex-start; margin-top: 22px; }
 }
-.architecture .arch-subtitle { margin: 40px 0 26px; font-size: clamp(26px, 2.3vw, 34px); }
+.architecture .arch-subtitle { margin: 40px 0 22px; font-size: clamp(26px, 2.3vw, 34px); }
 .arch-stage .arch-sequence { grid-template-columns: 1fr; gap: 32px; }
 .arch-sequence li { position: relative; }
 .arch-sequence li + li::before { content: ""; position: absolute; left: 50%; top: -33px; width: 1.5px; height: 26px; background: #8194b4; transform: translateX(-50%); }
 .arch-sequence li + li::after { content: ""; position: absolute; left: 50%; top: -10px; border: solid transparent; border-width: 8px 4px 0; border-top-color: #536e99; transform: translateX(-50%); }
+
+/* Service boundaries distinguish hosted workloads from the systems they call. */
+.arch-subtitle + .arch-summary { margin-bottom: 27px; }
+.arch-host { background: #f1f6ff; border: 1px solid #9ab9ed; border-radius: 9px; padding: 18px 14px; }
+.arch-host h3 { color: #144fb7; }
+.arch-stage:not(.arch-host) { padding: 19px 0; }
+.arch-host li { border-color: #c0d3f3; }
+@media(max-width: 920px) {
+  .arch-stage:not(.arch-host) { padding: 0; }
+  .arch-stage { position: relative; }
+  .arch-stage:not(:last-child) { margin-bottom: 44px; }
+  .arch-stage:not(:last-child)::after { position: absolute; bottom: -36px; left: 50%; transform: translateX(-50%); margin: 0; }
+  .arch-host { padding: 14px 10px; }
+}
