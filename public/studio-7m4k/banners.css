@@ -856,7 +856,7 @@ body[data-design="questions"] .homepage .heroSection.concept {
   min-height:52px;
   padding:12px 20px;
   border-radius:6px;
-  background:#ffed9f;
+  background:#fff6d9;
   color:#0b1637;
   font-size:clamp(15px,1.2vw,19px);
   font-weight:550;
@@ -865,7 +865,7 @@ body[data-design="questions"] .homepage .heroSection.concept {
   text-decoration:none;
 }
 .inc-notice span:last-child{font-size:1.35em;line-height:1;transition:transform .2s}
-.inc-notice:is(:hover,:focus-visible){background:#fff3bd;color:#0b1637}
+.inc-notice:is(:hover,:focus-visible){background:#ffefbf;color:#0b1637}
 .inc-notice:is(:hover,:focus-visible) span:last-child{transform:translateX(4px)}
 @media(max-width:768px){
   body[data-design="questions"] .homepage .heroSection.concept {
