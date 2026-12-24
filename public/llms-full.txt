@@ -1,0 +1,488 @@
+# FlowSense Solutions
+
+> FlowSense Solutions is a business and technology consultancy. We help growing companies connect software, automate repetitive work and build custom tools. Our work includes lending CRMs, inventory reporting, revenue forecasting and customer communications.
+
+https://www.flowsensesolutions.com/for-ai
+
+## When is a custom CRM worth building?
+
+One private lender paid for several tools and still had underwriters copying information between them. We put credit reports, income documents and payment history in one borrower file. Underwriters kept the approval decision. Review time fell from over an hour to under five minutes per loan, and the lender saved more than $17,000 a month on software and tools.
+
+## Can we find stock before ordering more?
+
+A manufacturer needed to know whether an item was on the factory floor, in a warehouse, in transit or already in a store. We connected SAP, Manhattan, UPS and Shopify records in BigQuery. The team could use Power BI to locate stock, check past balances and move available units before buying more.
+
+## How much will each product category sell?
+
+We built a daily Shopify revenue forecast for an online retailer. A subscription renewal, a repeat purchase and a product launch each need a different estimate. The team could see 30-, 60- and 90-day projections by category and check past forecasts against actual sales before committing to orders or ad spend.
+
+## Can follow-up change based on who attended?
+
+For an education company, we connected registration and attendance records with Salesforce and Iterable. Snowflake and dbt brought each student’s history together. Hightouch sent the right audiences back to the team’s tools so staff could follow up with attendees and no-shows without rebuilding lists after every class.
+
+## Do we have to replace our software?
+
+Start with one recurring task. We walk through it with your team, find where time or accuracy is lost and compare three options. We can improve the tools you have, adopt a platform or build custom software. You get a written recommendation covering scope, cost, disruption and risk. If you choose to build with us, the same team tests the system with staff, documents it and trains users.
+
+## E-commerce forecasting case study
+
+https://www.flowsensesolutions.com/case-studies/forecast
+
+How FlowSense built a daily, category-level revenue forecast for an e-commerce company using Shopify, BigQuery and machine learning.
+
+### AT A GLANCE
+- Client: An e-commerce company with subscription and one-time sales (name withheld)
+- The question: What will we sell in the next 30, 60 and 90 days, and in which categories?
+- What we kept: Shopify as the store and system of record
+- What we built: A BigQuery warehouse, production machine learning models, a daily forecasting pipeline and accuracy tracking
+- What changed: The team planned from a current forecast and could see how far to trust it
+
+### WHAT WAS SLOWING THE TEAM DOWN
+
+The sales history was all there. What the team lacked was a reliable way to turn it into a view of the weeks ahead, when inventory, marketing spend and cash all had to be decided in advance.
+
+A single top-line estimate wasn't enough, for a few reasons:
+- Categories move differently: Growth in one could hide a slowdown in another.
+- Subscriptions and one-time orders behaved differently: Renewals were largely scheduled. New purchases depended on demand.
+- New products had no history: A model trained only on past sales couldn't see them coming.
+- Forecasts went stale: A promotion, a launch or a slow week could make last month's number wrong.
+- Nobody was keeping score: Without comparing forecasts to actuals, it was hard to know which number to trust.
+
+### WHAT WE KEPT AND WHAT WE BUILT
+
+Shopify stayed where it was. We built the layer behind it that collected the history, trained the models, published the forecast and kept score.
+
+Daily loop: Shopify > BigQuery > Forecasting models > 30, 60 and 90-day forecast > Scorecard. Errors guided retraining.
+
+#### Data from Shopify
+
+Orders, line items, refunds, discounts, subscriptions and the product catalog loaded into BigQuery each day. We cleaned them into one consistent view of net revenue by day, product and category, so refunds and cancellations didn't inflate the history.
+
+#### Features the models learned from
+- Recent sales trends over several time windows
+- Day of week, seasonality and holidays
+- Promotions and discount depth
+- Upcoming subscription renewals and past churn
+- Product age, price and category
+
+#### Running it in production
+
+This was a machine learning operation, not a one-off analysis. A scheduled pipeline loaded data, checked it, scored the models and saved each forecast with its date and model version. A new model replaced the current one only if it did better on recent sales it hadn't seen.
+
+### THREE KINDS OF REVENUE, THREE APPROACHES
+
+One model for everything would have blurred very different buying patterns. We forecasted each stream on its own, then added them up by category.
+
+#### Subscriptions
+- How: Scheduled renewals, adjusted for expected churn, skips and new signups.
+- Why: Much of this revenue was already on the calendar.
+
+#### Existing products
+- How: Time-series models and boosted trees, run in Databricks.
+- Why: Captured trend and seasonality, plus the effect of price and promotions.
+
+#### New products
+- How: Launch curves from similar past products, replaced by real sales as they arrive.
+- Why: There was no history of their own yet.
+
+#### Choosing models by evidence
+
+We tested candidates against a simple baseline that assumed the near future would look like the recent past. Each one was backtested: trained up to a past date, asked to predict what came next and scored against what happened. Each category kept the model that performed best for it.
+
+#### Bringing in new products
+
+When a product appeared in Shopify, the pipeline picked it up, assigned its category and matched it to comparable launches. As sales built, the forecast leaned less on the comparison and more on the product's own numbers.
+
+### HOW ACCURATE IT WAS
+
+We measured accuracy with WAPE (weighted absolute percentage error): the total size of the misses divided by total actual revenue. Lower is better, and large categories count for more than tiny ones.
+
+Error usually grew with the window, so the 30-day view suited near-term decisions and the 90-day view suited direction and planning. We also tracked bias, which showed whether forecasts ran consistently high or low.
+
+### WHAT THE TEAM GOT FROM IT
+- Inventory: ordered against expected demand by category.
+- Marketing: saw which categories were trending short while there was still time to act.
+- Cash and planning: separated scheduled subscription revenue from revenue still to be won.
+- Trust: every forecast was saved and compared with actuals, so misses were visible.
+
+### WHAT COMES NEXT
+
+Natural next steps are forecast ranges, scenario planning for promotions and alerts when actual sales drift from expectations.
+
+### Architecture overview
+
+A daily Airflow run brings sales and demand signals together in BigQuery on Google Cloud. The team keeps each dated forecast so it can compare predictions with actual revenue.
+
+#### Data sources
+- Shopify Order lines, discounts, refunds, subscriptions and catalog changes
+- Commercial calendar Planned promotions and product launch dates
+- Ad platforms Campaign spend from Google, Facebook and Instagram
+- Amplitude Customer activity on the storefront
+
+#### Google Cloud
+- BigQuery Load source records and reconcile daily net sales
+- Model inputs Group sales by product and category. Add seasonality, renewal dates and promotions.
+
+#### Forecasting
+- Subscriptions Adjust scheduled revenue for cancellations and skipped renewals
+- Databricks Run time-series models and boosted trees for existing products
+- New products Start with similar launches and update with observed sales
+
+#### Published results
+- Category forecasts Combine all three streams for 30, 60 and 90 days
+- Forecast scorecard Compare each model version with actual sales by category
+
+Daily orchestration. Airflow schedules loading, validation and scoring. The team checks forecast error and bias, then tests replacement models against recent sales before deployment.
+
+## One view from raw material to checkout
+
+https://www.flowsensesolutions.com/case-studies/inventory
+
+How FlowSense connected SAP, Manhattan, UPS and Shopify in Power BI to track inventory from the factory to checkout.
+
+### THE PART THAT WAS THERE ALL ALONG
+
+Midway through a promotion, the website showed a best seller as sold out. Store registers showed it selling fast in one region and barely moving in another. The plant was about to schedule another production run, and someone in logistics was pasting UPS tracking numbers into a browser.
+
+The company had the product all along. Some sat in slower stores, some at a third-party warehouse and some on a truck that had not yet been received. Nobody had done anything wrong. Each team was looking at its own screen, and no screen showed the whole path.
+
+That was the pattern behind the request. Answering an inventory question meant exporting from SAP, asking the warehouse for a Manhattan report, checking UPS tracking and pulling sales from Shopify, then stitching it all together in a spreadsheet. By the time it was ready, the stock had moved.
+
+The team needed to answer a few plain questions without a day of detective work:
+- Where was it? Plant, warehouse, storage location or in transit.
+- What state was it in? Available, in quality inspection, blocked, committed to an order or still being made.
+- How long had it been there? Aging stock tied up cash and warned of problems.
+- What did this look like last week, or at quarter end? A current balance couldn't explain how you got there.
+
+### FOLLOWING STOCK FROM ORDER TO DELIVERY
+
+We started by walking the physical path with the people who run it, and asking at each step which system knew first.
+
+SAP covered only part of the path. Manhattan, UPS and Shopify held the rest, so the value was in the joins between them.
+
+### HOW WE BUILT IT
+
+Each operational system stayed where it was. We copied data from all of them into a cloud warehouse (BigQuery), modeled it with dbt, scheduled it with Airflow and served it to the team in Power BI.
+
+#### The sources
+- Purchasing, stock and production (SAP): items, purchase orders, stock movements, production orders
+- Warehousing (Manhattan): bin-level stock, picks, putaways, counts
+- Transportation (UPS): tracking events, estimated and actual delivery
+- Store sales (Shopify POS): sales, returns and on-hand stock by store
+- Online sales (Shopify): orders, returns, listed availability
+
+No two connected the same way. Some offered APIs or webhooks, some sent EDI messages such as ship notices and carrier status updates, and some could only drop a file overnight. SAP needed particular care: third-party tools were no longer permitted to use one once-common extraction route (ODP over RFC), so the method had to fit current SAP terms and the client's licensing.
+
+#### One language for inventory
+
+The systems described the same thing differently: an SAP material number, a barcode at the register, a SKU online and a tracking number on a box. We built shared tables that match them, along with locations, units of measure and stock status, and agreed the definitions with the teams. Every unit counted in one stage at a time, so stock in transit wasn't counted twice.
+
+#### Looking back in time
+
+A current balance was overwritten all day. To answer what things looked like on a given date, we kept the history of movements and saved a daily snapshot of stock by item, location and status. Late postings and reversals were kept with both the date they happened and the date they were recorded, so a past view could be explained and reproduced.
+
+#### Trusting the numbers
+
+Each load was checked against totals from its source system. Missing files, unmatched SKUs, silent carrier feeds and unexplained negative stock were flagged before anyone built a plan on them, and the dashboard showed when each source last updated.
+
+### WHAT THE TEAM SAW
+
+In Power BI, the team started with the whole picture and narrowed it to a single item. Filters covered date or time range, plant, warehouse, store, sales channel, supplier, stage and status.
+- Pipeline view: quantity and value at each stage, from on order to sold.
+- Time view: how stock at any stage had moved over a chosen period, or a comparison of two dates.
+- Item trace: where one material was and the movements that took it there.
+- Exceptions: late inbound shipments, stock below safety level, aging inventory and long quality holds.
+- Days of supply: what would run short first, set against demand and open orders.
+
+### WHAT CHANGED
+
+The next time an item looked sold out, the first step was a search, not a round of phone calls. The team could see stock in stores, warehouses and trucks, and move it before deciding to make or buy more.
+
+### WHAT WE LEARNED
+
+Agreeing what counted as available took as much care as building the pipelines. Bringing plant, warehouse, purchasing and logistics people into those definitions early was what let them trust one number.
+
+### Architecture overview
+
+Factory, warehouse, shipping and sales systems deliver records in different formats. A common inventory model in BigQuery on Google Cloud connects each movement to a product, location and point in time.
+
+#### Operational sources
+- SAP Purchase orders, production runs, stock movements and quality status
+- Manhattan Bin counts, picks and putaways
+- UPS Tracking events and delivery times
+- Shopify POS and online Orders, returns and stock by store or channel
+
+#### Ingestion methods
+- APIs and webhooks Read system records or receive changes as events
+- EDI messages Receive shipping notices and carrier status updates
+- Overnight files Import batch exports from systems without a live feed
+
+#### Google Cloud
+- BigQuery Store source events with their effective and posting dates
+- dbt models Match SKUs, barcodes and locations. Assign each unit to one stage.
+- Daily snapshots Save balances by item, location and status
+
+#### Power BI
+- Current stock Filter by site, channel and stage to locate available units
+- Historical balances Reconstruct a past date and review inventory age
+
+Airflow scheduling and checks. The pipeline reconciles loads against source totals and flags missing files, unmatched items and stale carrier feeds. Power BI shows when each source last updated.
+
+## Turning class attendance into revenue
+
+https://www.flowsensesolutions.com/case-studies/attendance
+
+How FlowSense connected Salesforce, Snowflake and Iterable to automate class reminders and follow-ups based on attendance.
+
+### WHAT WAS SLOWING THE TEAM DOWN
+
+The client had no shortage of data. Registrations, class rosters and attendance all landed somewhere. The problem was getting from "this person attended on Tuesday" to "this person should hear from us on Wednesday."
+
+Marketing wanted many cadences at once: reminders before class, follow-ups after it, win-backs for no-shows, cross-sells for engaged students and nurture tracks for new leads. Each one needed a slightly different list, and each list had its own rules.
+
+That created a familiar set of headaches:
+- Manual list pulls: Someone had to export, filter and re-upload contacts before a campaign could go out.
+- Stale segments: By the time a list was ready, some people on it had already enrolled, attended or cancelled.
+- One-size messaging: A first-time registrant and a repeat student could get the same email.
+- Overlap: One person could qualify for several campaigns, with nothing deciding which should win.
+- Scattered leads: New prospects arrived from several lead sources, each with its own fields and formats.
+- Unclear attribution: It was hard to say which messages actually brought people into a class.
+
+The team didn't need a new platform. It needed its existing systems to agree on who each person was, what they had done and what should happen next.
+
+### WHAT WE KEPT AND WHAT WE BUILT
+
+We kept Salesforce as the place the team worked. Behind it, we built one foundation that collected the data, decided who qualified for what and sent those answers back to the tools that acted on them.
+
+#### Bringing the data together
+
+CRM records, class attendance, inbound leads and email engagement all loaded into Snowflake. Raw data stayed as it arrived, so we could trace any decision back to its source and rebuild models when rules changed.
+
+#### Modeling it in dbt
+
+dbt turned those raw tables into a few models the whole business could reason about:
+- Person: Were these records the same human? Matched on normalized email, then phone and CRM ID
+- Enrollment: Who signed up for which class, and when did it start?
+- Attendance: Who showed up, who missed and how often?
+- Engagement: Who was opening, clicking and replying?
+- Campaign eligibility: Which journeys did this person qualify for that day?
+- Contact priority: If they qualified for several, which one went first?
+
+Tests on these models checked for duplicate people, missing class dates and impossible states, such as attendance for a class that hadn't happened.
+
+#### Orchestrating it with Airflow
+
+Airflow ran the steps in order: load, transform, test, then sync. If a test failed, the sync held and the team got an alert. Holding a send was better than emailing the wrong list. Time-sensitive reminders ran more often than the nightly jobs.
+
+#### Sending answers back with reverse ETL
+
+Hightouch moved the modeled results into Salesforce and Iterable, and the two had different jobs:
+- Hightouch carried data out of Snowflake: contact fields, audience membership and trigger events.
+- Iterable ran the journeys: timing, branching, templates and sends.
+- Salesforce showed staff each person's history and next step, so sales and support saw what marketing saw.
+
+### THE PIPELINES AND CADENCES
+
+The foundation matters because of what it let the team send. Each journey started from something a person actually did, or didn't do.
+
+#### Welcome and confirmation
+
+Starts: New registration. Cadence: Right away. Ends: Confirmation delivered.
+
+#### Will you join us?
+
+Starts: Upcoming class, no RSVP. Cadence: 7 days and 3 days before. Ends: RSVP yes or no.
+
+#### Class reminders
+
+Starts: Confirmed or registered. Cadence: 24 hours and 1 hour before. Ends: Class starts.
+
+#### Attended follow-up
+
+Starts: Marked present. Cadence: Next day, then day 4. Ends: Next enrollment.
+
+#### No-show recovery
+
+Starts: Registered, didn't attend. Cadence: Same day, then day 3. Ends: New date booked.
+
+#### Cross-sell
+
+Starts: Completed a related class. Cadence: Day 7 and day 14. Ends: Purchase or end of series.
+
+#### New lead nurture
+
+Starts: Lead from a new source. Cadence: 5 emails over 3 weeks. Ends: First registration.
+
+#### Re-engagement
+
+Starts: No activity for 90 days. Cadence: 3 emails over 2 weeks. Ends: Any click or signup.
+
+#### Asking before class, and listening to the answer
+
+The "will you join us?" flow did more than remind. A yes moved the person into the reminder track with joining details. A no offered another date. Silence earned one more nudge, and flagged high-value students for a personal follow-up in Salesforce.
+
+#### Turning attendance into the next offer
+
+Attendance was a stronger signal than a signup. Someone who finished an introductory class heard about the logical next one. Someone who missed it heard about rescheduling first, not about buying more.
+
+#### Welcoming new leads from every source
+
+Leads arrived from different lead systems, so we standardized their fields and matched them against existing people before any email went out. A returning student who filled in a new form was treated as a returning student. The original source stayed attached, so marketing could compare which channels produced students who actually attended.
+
+#### Guardrails
+- Unsubscribes and consent were checked before every send.
+- Transactional messages, like class reminders, were kept separate from marketing.
+- A priority order and frequency cap stopped one person getting several campaigns in a day.
+- Exit rules removed people as soon as they bought, cancelled or rescheduled.
+- Syncs were safe to rerun, so a retry didn't send a second email.
+
+### WHAT CHANGED
+
+Follow-up stopped depending on someone remembering to pull a list. The team described who should hear what, and the pipeline kept that audience current.
+
+### WHAT WE LEARNED
+- Identity came first: Personalization fell apart when one student existed as three records.
+- Exit rules mattered as much as entry rules: Knowing when to stop emailing protected trust.
+- Attendance beat signups: What people did told us more than what they clicked.
+- Keep the logic in one place: Rules in dbt were easier to test and change than filters scattered across tools.
+
+### WHAT COMES NEXT
+
+With the foundation in place, the natural next steps are holdout groups to measure what each journey really adds, send-time testing and a simple score for who is likely to miss a class. Each builds on the same data, with no rebuild.
+
+### Architecture overview
+
+Registration, attendance and email events arrive separately. Snowflake keeps the original records, dbt matches them to students, and Hightouch sends the results back to the systems staff use.
+
+#### Source records
+- Salesforce Contact IDs, registrations and cancellations
+- Lead forms Source identifiers and contact details
+- Class rosters Attendance and no-shows by session
+- Iterable Email engagement and opt-outs
+
+#### Snowflake
+- Raw history Retain source records so changes can be traced and replayed
+- Student model Match email, phone and CRM IDs to class sessions
+- Audience rules Apply enrollment, attendance, consent and frequency limits
+
+#### Validation and sync
+- Data tests Check duplicate students, missing dates and invalid attendance
+- Hightouch Write validated fields and audience membership back to each platform
+
+#### Destinations
+- Salesforce Show staff the student’s history and next action
+- Iterable Trigger reminders, follow-ups and new class invitations
+
+Airflow orchestration. Airflow schedules each load, transformation, test and sync in sequence. Reminder jobs run more often than nightly updates. A failed check holds the sync.
+
+## Underwriting a loan in under five minutes
+
+https://www.flowsensesolutions.com/case-studies/lending
+
+How a private lender cut underwriting time to under five minutes per loan and saved over $17,000 a month on software with a custom CRM.
+
+### WHERE APPLICATIONS GOT STUCK
+
+By the time an underwriter had assembled one borrower’s file, more applications were waiting. The team had to verify identity, pull credit, locate pay stubs and review payment history. Only then could the underwriter answer the question that mattered most. Could this borrower make the payments after covering monthly expenses?
+
+Approval brought another round of data entry. Staff copied details into the loan management system, prepared an agreement and arranged funding. The borrower’s name, loan terms and contact information followed the file through every step.
+
+### ONE FILE FOR EACH BORROWER
+
+We moved the applications into Pipedrive so the team could track each one from intake through approval. Then we built a custom CRM around the work people did at each stage.
+
+#### From the application to a decision
+
+An application submitted through Jotform creates a deal in Pipedrive. When the application reaches the appropriate stage, the workflow runs identity checks through LexisNexis and retrieves a credit report through Experian. The results appear alongside the borrower’s file.
+
+Underwriters can check previous loans and payments in Nortridge, open a pay stub sent through Gmail and follow up by text through Zoom. The underwriter reviews the evidence and makes the lending decision.
+
+### WHAT HAPPENS AFTER APPROVAL
+
+Once the team approves a loan, the workflow uses the information already on file to create the loan record in Nortridge Loan System (NLS). The same borrower view supports the rest of the work.
+- Review coverage options and premiums through Assurant.
+- Prepare loan documents and open the agreement in PandaDoc.
+- Confirm the payee and amount before creating a check in QuickBooks.
+
+That same file stays useful after funding. If a borrower texts to ask whether a payment went through, a team member can check PayNearMe and reply from the conversation. The borrower doesn’t have to wait while someone looks for the payment in another system.
+
+### A VIEW ACROSS ALL LOANS
+
+Management had a different question. How much could the lender expect to collect next month? A single borrower’s file could show the next payment date, but the owner needed the schedule across the entire portfolio.
+
+We brought application, loan and payment data into Snowflake. We used dbt to build reporting tables and Prefect to schedule the work. The resulting reports answer three recurring questions.
+- How many applications came in, and what happened to them?
+- Which loans are past due?
+- How much is scheduled for collection next month?
+
+Separating scheduled payments from payments already received gave the owner a way to compare expectations with actual collections.
+
+### WHAT CHANGED
+
+#### Under five minutes to underwrite a loan
+
+At the start of the engagement, underwriting one loan took over an hour. By the end, it took less than five minutes. With the checks and documents already in the file, the team could spend its time assessing the application. The time comparison covers underwriting, with funding and servicing tracked separately.
+
+#### Over $17,000 saved each month
+
+A balance inquiry shows why the custom CRM mattered. Staff could see the current balance in the borrower’s file without opening a separate loan management application. We brought similar everyday tasks into the same workspace. Across the business, the lender reduced spending on third-party software and tools by more than $17,000 a month.
+
+### WHAT WE LEARNED
+
+We found the most useful place to start by following one application. Every time someone looked up the same borrower or retyped a field, we had a specific task to connect. Every time someone weighed the evidence and made a decision, we knew whose judgment the system needed to support.
+
+### Architecture overview
+
+The lender uses two paths for the same borrower data. Scheduled jobs build portfolio reports in Snowflake. The CRM runs on Render and reads live records when an underwriter opens a file.
+
+#### Data ingestion and reporting
+
+#### Source feeds
+- Jotform API Retrieve recent application submissions
+- Pipedrive API Fetch deals, contacts and custom fields one API page at a time
+- Nortridge via SFTP Collect loan, payment and amortization spreadsheets
+
+#### Amazon Web Services
+- Amazon S3 Store API responses as JSON and Nortridge reports as CSV
+- AWS Lambda For CSV files only, convert rows to JSON and write them back to S3
+- Amazon SNS Notify Snowpipe when either feed writes JSON to S3
+
+#### Snowflake
+- Snowpipe Automatically load staged JSON into raw tables
+- dbt models Join applications, loan records and payments. Calculate balances and due dates.
+
+#### Portfolio reports
+- Application results Volumes and outcomes by period
+- Past-due loans Missed payments and borrower history
+- Payment forecast Scheduled collections for the coming month
+
+Compute on AWS. Amazon ECS on Fargate runs the Prefect agent and background workers. Prefect coordinates extraction and reporting jobs. Amazon SQS queues larger file conversions for workers.
+
+#### Live underwriting and servicing
+
+Pipedrive webhooks refresh the borrower file when a deal or contact changes. Underwriters can check credit and payment history without waiting for the next reporting run.
+
+#### Application intake
+- Jotform Capture the borrower’s application
+- Pipedrive Create a deal and track its stage
+
+#### Connected systems
+- Identity and credit LexisNexis and Experian results appear on the deal
+- Nortridge Read current and prior loans and payment history
+- Gmail and Zoom Retrieve correspondence and supporting documents
+
+#### Render
+- Node.js CRM server Read live records through APIs and receive Pipedrive webhooks
+- Borrower view An underwriter reviews the evidence and records a decision
+
+#### After approval
+- Nortridge Create the loan record
+- PandaDoc Prepare loan documents
+- QuickBooks Confirm the payee and create a check
+- PayNearMe Check payments and send payment links
+
+Underwriter review. Staff can compare Assurant insurance options from the same borrower file. The lending team makes the approval decision.
+
+## Contact FlowSense Solutions
+
+https://www.flowsensesolutions.com/#contact

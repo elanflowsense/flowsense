@@ -1,0 +1,21 @@
+# FlowSense Solutions
+
+> FlowSense Solutions is a business and technology consultancy. We help growing companies connect software, automate repetitive work and build custom tools. Our work includes lending CRMs, inventory reporting, revenue forecasting and customer communications.
+
+## Company and services
+
+- [Company guide](https://www.flowsensesolutions.com/for-ai)
+- [Services](https://www.flowsensesolutions.com/#capabilities)
+- [Consulting process](https://www.flowsensesolutions.com/#approach)
+- [Discovery call](https://www.flowsensesolutions.com/#contact)
+
+## Case studies and architecture
+
+- [E-commerce forecasting case study](https://www.flowsensesolutions.com/case-studies/forecast) — How FlowSense built a daily, category-level revenue forecast for an e-commerce company using Shopify, BigQuery and machine learning.
+- [One view from raw material to checkout](https://www.flowsensesolutions.com/case-studies/inventory) — How FlowSense connected SAP, Manhattan, UPS and Shopify in Power BI to track inventory from the factory to checkout.
+- [Turning class attendance into revenue](https://www.flowsensesolutions.com/case-studies/attendance) — How FlowSense connected Salesforce, Snowflake and Iterable to automate class reminders and follow-ups based on attendance.
+- [Underwriting a loan in under five minutes](https://www.flowsensesolutions.com/case-studies/lending) — How a private lender cut underwriting time to under five minutes per loan and saved over $17,000 a month on software with a custom CRM.
+
+## Full text
+
+- [Company guide and all case studies](https://www.flowsensesolutions.com/llms-full.txt)
