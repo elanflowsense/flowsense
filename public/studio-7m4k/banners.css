@@ -878,3 +878,13 @@ body[data-design="questions"] .homepage .heroSection.concept {
 @media (prefers-reduced-motion:reduce) {
   .impact-notice {animation-duration:1ms;translate:none!important}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .impact-notice svg {animation: trophyNudge 230ms ease-in-out 2.06s; transform-origin: 50% 85%}
+}
+@keyframes trophyNudge {
+  0%,100% {transform:rotate(0)}
+  24% {transform:rotate(-4deg)}
+  50% {transform:rotate(3deg)}
+  76% {transform:rotate(-1deg)}
+}
