@@ -146,9 +146,27 @@ function WorkProcess() {
   });
 }
 const offers = [
-  ["Data Integration", "biotech.png", "inventory"],
-  ["Custom Software", "operations.jpg", "education"],
-  ["AI & Automation", "recommendations.png", "forecast"],
+  {
+    title: "Data Integration",
+    image: "services/integration.webp",
+    slug: "inventory",
+    copy: "We connect your systems and match records across them so your team can trust the numbers.",
+    example: "For a manufacturer, we combined factory, warehouse, shipping and store data so staff could locate stock before ordering more.",
+  },
+  {
+    title: "Custom Software",
+    image: "services/software.webp",
+    slug: "education",
+    copy: "We build tools around the steps your team takes every day, from collecting information to deciding what happens next.",
+    example: "For an education company, we built a system that uses class attendance to send the right follow-up to each student.",
+  },
+  {
+    title: "AI & Automation",
+    image: "services/automation.webp",
+    slug: "forecast",
+    copy: "We automate recurring reports and use your sales history to forecast demand.",
+    example: "For an online retailer, we built daily forecasts by product category. Buyers can compare the next 30, 60 and 90 days before placing orders.",
+  },
 ];
 function Offerings({ go }) {
   const h = React.createElement;
@@ -181,25 +199,12 @@ function Offerings({ go }) {
       h(
         "div",
         { className: "offer-grid" },
-        offers.map(([title, image, slug], i) =>
-          h(ServiceTile, {
-            key: slug,
-            title,
-            image,
-            slug,
-            go,
-            copy: [
-              "We connect systems so your team can see stock across locations in one place.",
-              "We build software around your workflows, from registrations to student follow-ups.",
-              "We use sales data to forecast demand and help teams plan their next order.",
-            ][i],
-          }),
-        ),
+        offers.map(offer => h(ServiceTile, { ...offer, key: offer.slug, go })),
       ),
     ),
   );
 }
-function ServiceTile({ title, image, slug, go, copy }) {
+function ServiceTile({ title, image, slug, go, copy, example }) {
   const h = React.createElement,
     [open, setOpen] = React.useState(false);
   return h(
@@ -245,6 +250,7 @@ function ServiceTile({ title, image, slug, go, copy }) {
         { className: "flipCardBack", "aria-hidden": !open },
         h("h3", { className: "serviceTitle" }, title),
         h("p", null, copy),
+        h("p", null, example),
       ),
     ),
     h("button", {
@@ -365,7 +371,7 @@ function Testimonials() {
               "p",
               null,
               "Grupo Estrella now processes ",
-              h("strong", null, "4× the loan volume"),
+              h("strong", null, "9× the loan volume"),
               " with the same team.",
             )
           : h(

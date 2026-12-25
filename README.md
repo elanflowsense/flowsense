@@ -21,3 +21,7 @@ Edit the company guide in public/for-ai/index.html. Run `node scripts/discovery.
 The Ask AI panel is only loaded by /example-project. Its four SVG marks come from @lobehub/icons-static-svg 1.107.0 (MIT, see public/example-project/ai/LICENSE.txt). The brands belong to their respective owners.
 
 Run `node scripts/example-stories.mjs` before previewing the example project locally. The deployment builds its four nested story pages from the public case studies.
+
+### Our Services photography
+
+Service card images are local WebP renditions from Unsplash. Sources are [Data Integration](https://unsplash.com/photos/PSpf_XgOM5w), [Custom Software](https://unsplash.com/photos/7wLQNYKL3Rw) and [AI & Automation](https://unsplash.com/photos/qwtCeJ5cLYs).

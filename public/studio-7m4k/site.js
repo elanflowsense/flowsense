@@ -56,7 +56,7 @@ const Homepage = () => {
   React.useEffect(() => {
     function showLinkedSection() {
       const target = location.hash.slice(1);
-      if (target === "contact" || target === "ask-ai" || target === "free-review" || stories.some(story => target === "case-" + story.id)) {
+      if (target === "contact" || target === "services" || target === "ask-ai" || target === "free-review" || stories.some(story => target === "case-" + story.id)) {
         document.getElementById(target)?.scrollIntoView({behavior: "instant", block: "start"});
       }
     }
