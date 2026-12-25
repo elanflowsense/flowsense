@@ -14,9 +14,9 @@ window.FlowSenseOffer = function DiscoveryOffer() {
   }, []);
   return h("section", {ref:panel, id:"free-review", "aria-labelledby":"offer-heading"},
     h("h2", {id:"offer-heading"},
-      h("span", null, "Show us what slows your team down."),
-      h("span", null, "We’ll show you what to fix first."),
-      h("strong", null, "FREE.")),
+      "We’ll audit your", h("br"),
+      h("em", null, "business for ", h("span", {className:"free"}, "free."))),
+    h("p", null, "Walk us through a task your team repeats every week. We’ll pinpoint where time gets lost and recommend the first change to make, whether that’s cutting a step or automating it."),
     h("a", {href:"https://calendar.app.google/L3Vv8qF7wKtuhieX7", target:"_blank", rel:"noopener noreferrer"},
       "Book a discovery call", h("span", {"aria-hidden":true}, " ↗")));
 };
