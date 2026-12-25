@@ -1,0 +1,8 @@
+.cs-header { background:#0b1637; border:0; }
+.cs-nav .brand, .cs-nav .cs-back { color:white; }
+.cs-nav .cs-back:hover { text-decoration:underline; }
+.cs-nav .brand img { filter:brightness(1.25); }
+@media(max-width:480px) {
+  .cs-nav .cs-back { font-size:13px; }
+  .cs-nav .brand { font-size:16px; }
+}

@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "node scripts/discovery.mjs",
+  "buildCommand": "node scripts/discovery.mjs && node scripts/example-stories.mjs",
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false

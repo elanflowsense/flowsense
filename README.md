@@ -19,3 +19,5 @@ Vercel publishes the `public` folder. Anything merged to `main` goes live, so ma
 Edit the company guide in public/for-ai/index.html. Run `node scripts/discovery.mjs` after changing the guide, home page case-study links or public case studies. Vercel runs the same command at deployment to refresh llms.txt, llms-full.txt and sitemap.xml. Check the generated text when changing case-study markup.
 
 The Ask AI panel is only loaded by /example-project. Its four SVG marks come from @lobehub/icons-static-svg 1.107.0 (MIT, see public/example-project/ai/LICENSE.txt). The brands belong to their respective owners.
+
+Run `node scripts/example-stories.mjs` before previewing the example project locally. The deployment builds its four nested story pages from the public case studies.

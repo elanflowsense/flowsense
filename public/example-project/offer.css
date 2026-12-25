@@ -1,6 +1,6 @@
 #root .homepage > #free-review {
   box-sizing:border-box;
-  min-height:calc(100dvh - 32px);
+  min-height:calc(100dvh - 1px);
   background:#0b1637;
   gap:clamp(22px,4vh,44px);
   color:#fff;

@@ -9,8 +9,11 @@ stories.push({
   poster: "/assets/lending-thumbnail-1280.jpg",
   captions: "/assets/flowsense-lending-v2.vtt",
   duration: "1:55",
-  href: "/case-studies/lending",
+  page: "lending",
 });
+for (const story of stories) {
+  story.href = "/example-project/case-studies/" + story.page;
+}
 
 // Numbered links keep both review galleries available.
 const concepts = [
