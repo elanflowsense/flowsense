@@ -49,7 +49,7 @@ const concepts = [
     theme: "questions",
     title: "Data solutions",
     accent: "for your business.",
-    copy: "FlowSense Solutions is a data and automation consulting firm. We work with your team to find out where you’re losing time and what we can automate. If you spend Monday mornings pulling numbers from three systems, we can connect them so your report is ready when you get in.",
+    copy: "FlowSense Solutions is a data and automation consulting firm. We work with your existing systems, from your CRM and accounting software to your inventory and operations platforms, to streamline the way your business runs. We connect your tools, automate repetitive tasks and bring your data together so your team can make better decisions. Everything we build is tailored to how your business operates, making your existing systems work better together.",
     interests: [
       [
         "Predicting demand with AI",
