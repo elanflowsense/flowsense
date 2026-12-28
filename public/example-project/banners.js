@@ -49,7 +49,7 @@ const concepts = [
     theme: "questions",
     title: "Data solutions",
     accent: "for your business.",
-    copy: "FlowSense Solutions is a data and automation consulting firm. We connect your existing CRM, accounting, inventory and operations systems, automate repetitive tasks and bring your data together so you can make better decisions. We tailor each solution to the way your team works.",
+    copy: "FlowSense Solutions is a data and automation consulting firm that specializes in connecting business systems, automating workflows and building custom AI solutions. We help businesses cut down on manual work and get more out of the software and data they already have.",
     interests: [
       [
         "Predicting demand with AI",
@@ -58,20 +58,20 @@ const concepts = [
       ],
       [
         "Automating routine tasks",
-        "forecast",
+        "attendance",
         "M21 10a9 9 0 0 0-16-4L3 9m0-5v5h5M3 14a9 9 0 0 0 16 4l2-3m0 5v-5h-5M9 12l2 2 4-4",
       ],
       [
         "Connecting business systems",
-        "forecast",
+        "inventory",
         "M10 13a5 5 0 0 0 7 .1l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-4 4a5 5 0 0 0 7 7l2-2",
       ],
       [
         "Building custom software",
-        "forecast",
+        "lending",
         "M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
       ],
-      ["Simplifying reporting", "forecast", "M3 3v18h18M8 16v-5m5 5V5m5 11V8"],
+      ["Simplifying reporting", "lending#section-4", "M3 3v18h18M8 16v-5m5 5V5m5 11V8"],
     ],
   },
   {
@@ -302,8 +302,8 @@ function Banner({ design, go }) {
         el("p", null, "See real examples of how we automate everyday work"),
         ...design.interests.map(([label, target, icon]) =>
           el(
-            "button",
-            { key: label, onClick: () => go("#case-" + target) },
+            "a",
+            { key: label, href: "/case-studies/" + target },
             el(
               "svg",
               {

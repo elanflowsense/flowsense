@@ -297,7 +297,8 @@ body[data-design="questions"]
   color: #c4d8fc;
   margin: 0 0 0.85em;
 }
-.questions-list button {
+.questions-list :is(button, a) {
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 0.85em;
@@ -314,7 +315,7 @@ body[data-design="questions"]
   text-align: left;
   border-radius: 0;
 }
-.questions-list button:not(:last-child):after {
+.questions-list :is(button, a):not(:last-child):after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -323,13 +324,13 @@ body[data-design="questions"]
   height: 1px;
   background: #c2d7ff22;
 }
-.questions-list button svg {
+.questions-list :is(button, a) svg {
   width: 1.15em;
   height: 1.15em;
   color: #95bbff;
   flex: none;
 }
-.questions-list button svg:last-child {
+.questions-list :is(button, a) svg:last-child {
   margin-left: auto;
   color: #a1b3d4;
   width: 1em;
@@ -337,17 +338,17 @@ body[data-design="questions"]
     transform 0.2s,
     color 0.2s;
 }
-.questions-list button:before {
+.questions-list :is(button, a):before {
   content: "";
   position: absolute;
   inset: 2px -12px;
   border-radius: 10px;
   transition: background 0.2s;
 }
-.questions-list button:is(:hover, :focus-visible):before {
+.questions-list :is(button, a):is(:hover, :focus-visible):before {
   background: #abcfff14;
 }
-.questions-list button:is(:hover, :focus-visible) svg:last-child {
+.questions-list :is(button, a):is(:hover, :focus-visible) svg:last-child {
   transform: translateX(4px);
   color: white;
 }
@@ -617,7 +618,7 @@ body[data-design="days"] .homepage .heroSection.concept {
   .questions-list {
     width: 100%;
   }
-  .questions-list button {
+  .questions-list :is(button, a) {
     font-size: clamp(16px, 4.45vw, 21px);
     min-height: clamp(48px, 7.6svh, 62px);
   }
