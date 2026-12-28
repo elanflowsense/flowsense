@@ -71,7 +71,7 @@ const concepts = [
         "lending",
         "M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
       ],
-      ["Simplifying reporting", "lending", "M3 3v18h18M8 16v-5m5 5V5m5 11V8"],
+      ["Simplifying reporting", "inventory", "M3 3v18h18M8 16v-5m5 5V5m5 11V8"],
     ],
   },
   {
