@@ -1,13 +1,15 @@
 # FlowSense Solutions
 
-> FlowSense Solutions is a business and technology consultancy. We help growing companies connect software, automate repetitive work and build custom tools. Our work includes lending CRMs, inventory reporting, revenue forecasting and customer communications.
+> FlowSense Solutions is a data and automation consulting firm that connects business systems, automates workflows and builds custom software and AI tools. We help businesses cut down on manual work and get more out of the software and data they already have.
 
 ## Company and services
 
-- [Company guide](https://www.flowsensesolutions.com/for-ai)
+- [Official website](https://www.flowsensesolutions.com/)
+- [AI and LLM Info](https://www.flowsensesolutions.com/for-ai)
 - [Services](https://www.flowsensesolutions.com/#services)
 - [Consulting process](https://www.flowsensesolutions.com/#process)
-- [Discovery call](https://www.flowsensesolutions.com/#contact)
+- [Free review](https://www.flowsensesolutions.com/#free-review)
+- [Contact](https://www.flowsensesolutions.com/#contact) — info@flowsensesolutions.com
 
 ## Case studies and architecture
 

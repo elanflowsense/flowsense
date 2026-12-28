@@ -608,3 +608,11 @@ body[data-design="questions"] #root .onyxNav { background-color:#0b1637; }
     to { visibility: visible; transform: translateX(calc(-1 * var(--travel))); }
   }
 }
+
+#contact footer { flex-wrap: wrap; align-items: center; }
+#contact footer a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+#contact footer a:hover, #contact footer a:focus-visible { color: #fff; }
+@media (max-width: 540px) {
+  #contact footer span { flex-basis: 100%; }
+  #contact footer a { padding: 10px 0; }
+}

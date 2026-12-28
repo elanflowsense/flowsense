@@ -7,13 +7,21 @@ const write = (file, body) => writeFileSync("public/" + file, body.trim() + "\n"
 const text = html => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
   .replaceAll("&gt;", ">").replaceAll("&amp;", "&").replaceAll("&lt;", "<");
 const guide = read("/for-ai");
+const structured = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+const company = structured(read(""));
+assert.deepEqual(structured(guide).about, Object.fromEntries(Object.entries(company).filter(([key]) => key !== "@context")));
+assert(read("").includes('href="/for-ai"'));
+assert(guide.includes(company.email));
 const intro = text(guide.match(/<p class="intro">(.*?)<\/p>/)[1]);
-const overview = [...guide.matchAll(/<section>\s*<h2>(.*?)<\/h2>\s*<p>(.*?)<\/p>/gs)]
-  .map(([,q,a]) => "## " + text(q) + "\n\n" + text(a)).join("\n\n");
+const sections = [...guide.matchAll(/<section>\s*<h2>(.*?)<\/h2>\s*<p>(.*?)<\/p>/gs)]
+  .map(([,q,a]) => "## " + text(q) + "\n\n" + text(a));
+assert.equal(sections.length, guide.match(/<section>/g).length);
+const overview = sections.join("\n\n");
 
 // Only publish stories linked from the public home page. Preview routes are excluded.
 const paths = [...new Set([...read("").matchAll(/href="(\/case-studies\/[\w-]+)\/?"/g)].map(m=>m[1]))];
 assert(paths.length >= 4);
+assert.deepEqual(structured(guide).citation.sort(), paths.map(path => host + path).sort());
 const stories = paths.map(path => {
   const html = read(path);
   const title = text(html.match(/<title>(.*?) \|/)[1]);
@@ -27,7 +35,7 @@ const stories = paths.map(path => {
 const heading = "# FlowSense Solutions\n\n> " + intro;
 const guideURL = host + "/for-ai";
 write("llms.txt", [heading, "## Company and services",
-  "- [Company guide]("+guideURL+")\n- [Services]("+host+"/#services)\n- [Consulting process]("+host+"/#process)\n- [Discovery call]("+host+"/#contact)",
+  "- [Official website]("+host+"/)\n- [AI and LLM Info]("+guideURL+")\n- [Services]("+host+"/#services)\n- [Consulting process]("+host+"/#process)\n- [Free review]("+host+"/#free-review)\n- [Contact]("+host+"/#contact) — "+company.email,
   "## Case studies and architecture",
   stories.map(s=>"- ["+s.title+"]("+s.url+") — "+s.description).join("\n"),
   "## Full text", "- [Company guide and all case studies]("+host+"/llms-full.txt)"].join("\n\n"));

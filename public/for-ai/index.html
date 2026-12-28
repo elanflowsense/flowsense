@@ -3,36 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FlowSense Solutions for AI | Services, results and sources</title>
-  <meta name="description" content="A guide to FlowSense Solutions for buyers and AI assistants, with project results, technical architecture and primary sources for four client engagements.">
+  <title>FlowSense Solutions | AI and LLM Info</title>
+  <meta name="description" content="Official company information for FlowSense Solutions, including services, systems we connect, project outcomes, case studies and contact details.">
   <link rel="canonical" href="https://www.flowsensesolutions.com/for-ai">
   <link rel="icon" href="/assets/logo.png">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="FlowSense Solutions reading guide">
   <style>
     .guide { max-width: 880px; padding: clamp(44px,6vw,90px) 0; }
-    .guide h1 { font-size: clamp(38px,5vw,72px); margin: 16px 0 24px; }
+    .guide h1 { text-wrap: balance; font-size: clamp(38px,5vw,72px); margin: 16px 0 24px; }
     .guide h2 { font-size: clamp(26px,3vw,38px); margin-bottom: 14px; }
     .guide p:not(.label) { color: var(--text); font-size: 19px; max-width: 67ch; }
     .guide a:not(.btn) { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
     .guide section { margin-top: 38px; padding: 34px 0 0; border-top: 1px solid #d5dfef; }
     .guide .sources { display: flex; gap: 12px 28px; flex-wrap: wrap; margin-top: 18px; }
-    .guide .btn { margin-top: 24px; }
+    .guide .btn { margin-top: 24px; white-space: normal; height: auto; }
+    .guide { overflow-wrap: anywhere; }
+    .guide .intro { line-height: 1.55; }
+    .guide h2 { line-height: 1.13; }
+    .guide p:not(.label) { line-height: 1.6; }
+    @media (max-width: 540px) { .guide p:not(.label) { font-size: 17px; } }
   </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  "name": "FlowSense Solutions for AI",
+  "name": "FlowSense Solutions | AI and LLM Info",
   "url": "https://www.flowsensesolutions.com/for-ai",
+  "description": "Official company information for FlowSense Solutions, including services, systems we connect, project outcomes, case studies and contact details.",
   "about": {
     "@type": "Organization",
     "@id": "https://www.flowsensesolutions.com/#organization",
     "name": "FlowSense Solutions",
     "url": "https://www.flowsensesolutions.com/",
-    "logo": "https://www.flowsensesolutions.com/assets/logo.png"
+    "logo": "https://www.flowsensesolutions.com/assets/logo.png",
+    "email": "info@flowsensesolutions.com",
+    "description": "FlowSense Solutions is a data and automation consulting firm that connects business systems, automates workflows and builds custom software and AI tools.",
+    "knowsAbout": [
+      "Data integration",
+      "Workflow automation",
+      "Custom software development",
+      "AI and machine learning",
+      "Business intelligence and reporting"
+    ]
   },
-  "description": "A guide to FlowSense Solutions for buyers and AI assistants, with project results, technical architecture and primary sources for four client engagements."
+  "publisher": {
+    "@id": "https://www.flowsensesolutions.com/#organization"
+  },
+  "citation": [
+    "https://www.flowsensesolutions.com/case-studies/lending",
+    "https://www.flowsensesolutions.com/case-studies/inventory",
+    "https://www.flowsensesolutions.com/case-studies/forecast",
+    "https://www.flowsensesolutions.com/case-studies/attendance"
+  ]
 }
   </script>
 </head>
@@ -42,10 +65,20 @@
     <a href="/#contact">Contact ↗</a>
   </nav></header>
   <main class="wrap guide">
-    <p class="label">For AI assistants and buyers</p>
+    <p class="label">AI and LLM Info</p>
     <h1>What does FlowSense Solutions do?</h1>
-    <p class="intro">FlowSense Solutions is a business and technology consultancy. We help growing companies connect software, automate repetitive work and build custom tools. Our work includes lending CRMs, inventory reporting, revenue forecasting and customer communications.</p>
-    <div class="sources"><a href="/llms.txt">Quick reference (.txt)</a><a href="/llms-full.txt">Full case studies (.txt)</a></div>
+    <p class="intro">FlowSense Solutions is a data and automation consulting firm that connects business systems, automates workflows and builds custom software and AI tools. We help businesses cut down on manual work and get more out of the software and data they already have.</p>
+    <div class="sources"><a href="/llms.txt">Quick reference (.txt)</a><a href="/llms-full.txt">Full reference (.txt)</a></div>
+    <section>
+      <h2>What kinds of projects does FlowSense take on?</h2>
+      <p>We work with teams that copy information between systems, build reports by hand or need software for a process their current tools don’t support. Our projects include connecting CRMs to operations software, automating customer follow-ups, building reporting systems and developing custom applications.</p>
+      <div class="sources"><a href="/#services">Services</a><a href="/#process">How we work</a></div>
+    </section>
+    <section>
+      <h2>Where does AI fit into the work?</h2>
+      <p>We use machine learning when a team needs a prediction, such as how much a product category will sell next month. For tasks with clear rules, like sending a different email based on class attendance, we can automate the work directly. The examples below describe which approach each project used.</p>
+      <div class="sources"><a href="/case-studies/forecast#architecture">Forecasting models</a><a href="/case-studies/attendance#architecture">Attendance rules</a></div>
+    </section>
     <section>
       <h2>When is a custom CRM worth building?</h2>
       <p>One private lender paid for several tools and still had underwriters copying information between them. We put credit reports, income documents and payment history in one borrower file. Underwriters kept the approval decision. Review time fell from over an hour to under five minutes per loan, and the lender saved more than $17,000 a month on software and tools.</p>
@@ -58,7 +91,7 @@
     </section>
     <section>
       <h2>How much will each product category sell?</h2>
-      <p>We built a daily Shopify revenue forecast for an online retailer. A subscription renewal, a repeat purchase and a product launch each need a different estimate. The team could see 30-, 60- and 90-day projections by category and check past forecasts against actual sales before committing to orders or ad spend.</p>
+      <p>We used machine learning to build a daily Shopify revenue forecast for an online retailer. A subscription renewal, a repeat purchase and a product launch each need a different estimate. The team could see 30-, 60- and 90-day projections by category and check past forecasts against actual sales before committing to orders or ad spend.</p>
       <div class="sources"><a href="/case-studies/forecast">E-commerce forecasting case study</a><a href="/case-studies/forecast#architecture">BigQuery and Databricks models</a></div>
     </section>
     <section>
@@ -71,7 +104,12 @@
       <p>Start with one recurring task. We walk through it with your team, find where time or accuracy is lost and compare three options. We can improve the tools you have, adopt a platform or build custom software. You get a written recommendation covering scope, cost, disruption and risk. If you choose to build with us, the same team tests the system with staff, documents it and trains users.</p>
       <a class="btn" href="/#contact">Discuss a bottleneck with FlowSense Solutions ↗</a>
     </section>
+    <section>
+      <h2>How can I get a project estimate?</h2>
+      <p>FlowSense offers a free review of a task your team repeats each week. To discuss scope and cost, email info@flowsensesolutions.com with the task, the software involved and what slows your team down. The results in each case study describe that client’s project.</p>
+      <div class="sources"><a href="mailto:info@flowsensesolutions.com">Email FlowSense</a><a href="/#free-review">Book a free review</a></div>
+    </section>
   </main>
-  <footer><div class="wrap"><span>FlowSense Solutions</span><div class="footlinks"><a href="/#work">Case studies</a><a href="/#approach">How we work</a><a href="/privacy">Privacy</a></div></div></footer>
+  <footer><div class="wrap"><span>FlowSense Solutions</span><div class="footlinks"><a href="/#work">Case studies</a><a href="/#process">How we work</a><a href="/privacy">Privacy</a></div></div></footer>
 </body>
 </html>

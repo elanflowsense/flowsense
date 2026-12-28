@@ -1,8 +1,16 @@
 # FlowSense Solutions
 
-> FlowSense Solutions is a business and technology consultancy. We help growing companies connect software, automate repetitive work and build custom tools. Our work includes lending CRMs, inventory reporting, revenue forecasting and customer communications.
+> FlowSense Solutions is a data and automation consulting firm that connects business systems, automates workflows and builds custom software and AI tools. We help businesses cut down on manual work and get more out of the software and data they already have.
 
 https://www.flowsensesolutions.com/for-ai
+
+## What kinds of projects does FlowSense take on?
+
+We work with teams that copy information between systems, build reports by hand or need software for a process their current tools don’t support. Our projects include connecting CRMs to operations software, automating customer follow-ups, building reporting systems and developing custom applications.
+
+## Where does AI fit into the work?
+
+We use machine learning when a team needs a prediction, such as how much a product category will sell next month. For tasks with clear rules, like sending a different email based on class attendance, we can automate the work directly. The examples below describe which approach each project used.
 
 ## When is a custom CRM worth building?
 
@@ -14,7 +22,7 @@ A manufacturer needed to know whether an item was on the factory floor, in a war
 
 ## How much will each product category sell?
 
-We built a daily Shopify revenue forecast for an online retailer. A subscription renewal, a repeat purchase and a product launch each need a different estimate. The team could see 30-, 60- and 90-day projections by category and check past forecasts against actual sales before committing to orders or ad spend.
+We used machine learning to build a daily Shopify revenue forecast for an online retailer. A subscription renewal, a repeat purchase and a product launch each need a different estimate. The team could see 30-, 60- and 90-day projections by category and check past forecasts against actual sales before committing to orders or ad spend.
 
 ## Can follow-up change based on who attended?
 
@@ -23,6 +31,10 @@ For an education company, we connected registration and attendance records with 
 ## Do we have to replace our software?
 
 Start with one recurring task. We walk through it with your team, find where time or accuracy is lost and compare three options. We can improve the tools you have, adopt a platform or build custom software. You get a written recommendation covering scope, cost, disruption and risk. If you choose to build with us, the same team tests the system with staff, documents it and trains users.
+
+## How can I get a project estimate?
+
+FlowSense offers a free review of a task your team repeats each week. To discuss scope and cost, email info@flowsensesolutions.com with the task, the software involved and what slows your team down. The results in each case study describe that client’s project.
 
 ## E-commerce forecasting case study
 

@@ -403,6 +403,7 @@ function Contact({ go }) {
       "footer",
       null,
       h("span", null, "© " + new Date().getFullYear() + " FlowSense Solutions"),
+      h("a", { href: "/for-ai" }, "AI and LLM Info"),
       h("button", { onClick: () => go(".heroSection") }, "Back to top ↑"),
     ),
   );
