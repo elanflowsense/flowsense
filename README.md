@@ -25,3 +25,7 @@ Run `node scripts/example-stories.mjs` before previewing the example project loc
 ### Our Services photography
 
 Service card images are local WebP renditions from Unsplash. Sources are [Data Integration](https://unsplash.com/photos/PSpf_XgOM5w), [Custom Software](https://unsplash.com/photos/7wLQNYKL3Rw) and [AI & Automation](https://unsplash.com/photos/qwtCeJ5cLYs).
+
+### Earlier design pages
+
+The files for `/example-project` and `/studio-7m4k` are still in `public/`. `vercel.json` sends their visitors to the home page and the matching case studies. Remove those entries from `redirects` to show the pages again.

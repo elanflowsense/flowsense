@@ -5,5 +5,27 @@
   "buildCommand": "node scripts/discovery.mjs && node scripts/example-stories.mjs",
   "outputDirectory": "public",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/example-project",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/example-project/case-studies/:story",
+      "destination": "/case-studies/:story",
+      "permanent": false
+    },
+    {
+      "source": "/studio-7m4k",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/studio-7m4k/case-studies/:story",
+      "destination": "/case-studies/:story",
+      "permanent": false
+    }
+  ]
 }
