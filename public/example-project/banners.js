@@ -366,12 +366,6 @@ function Banner({ design, go }) {
   return el(
     "section",
     { className: "heroSection concept " + design.theme },
-    design.interests && el("div", {className:"impact-notice"},
-      el("svg",{viewBox:"0 0 24 24",width:20,height:20,fill:"none",stroke:"#906d24",strokeWidth:1.65,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true},
-        el("path",{d:"M6 3h12v6a6 6 0 0 1-12 0V3ZM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v6M7 21h10"})),
-      el("strong",null,bannerParams.has("mockup") ? "Northline Automation Council" : "Northline Automation Council"),
-      el("span",null,bannerParams.has("mockup") ? "FlowSense Solutions · 2026 Automation Excellence Award" : "FlowSense Solutions · 2026 Automation Excellence Award")
-    ),
     el(
       "div",
       { className: "concept-copy" },
