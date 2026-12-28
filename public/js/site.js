@@ -90,32 +90,27 @@ if (testimonialSlider) {
   testimonialSlider.querySelector(".testimonial-next").addEventListener("click", () => showTestimonial(activeIndex + 1));
 }
 
-// Service cards turn over on hover, tap or keyboard.
-for (const card of document.querySelectorAll(".service")) {
-  const toggle = card.querySelector(".service-toggle");
-  const back = card.querySelector(".service-back");
-  const turn = (open) => {
-    card.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", open);
-    back.inert = !open;
-  };
-  turn(false);
-  let hovered = false;
-  card.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") { hovered = true; turn(true); }
+// Service cards turn over on tap, click or Enter. The style sheet turns them on hover.
+const cards = [...document.querySelectorAll(".service")];
+
+function turnCard(card, open) {
+  card.classList.toggle("open", open);
+  card.querySelector(".service-toggle").setAttribute("aria-expanded", open);
+}
+
+for (const card of cards) {
+  card.addEventListener("click", (event) => {
+    const open = !event.target.closest("a") && !card.classList.contains("open");
+    for (const other of cards) turnCard(other, other === card && open);
   });
   card.addEventListener("pointerleave", (event) => {
-    if (event.pointerType === "mouse") { hovered = false; turn(false); }
-  });
-  card.addEventListener("click", (event) => {
-    if (event.target.closest("a")) return turn(false);
-    if (!hovered || event.detail === 0) turn(!card.classList.contains("open"));
-  });
-  card.addEventListener("focusout", (event) => {
-    if (!hovered && !card.contains(event.relatedTarget)) turn(false);
+    if (event.pointerType === "mouse") turnCard(card, false);
   });
   card.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") { turn(false); toggle.focus(); }
+    if (event.key === "Escape") {
+      turnCard(card, false);
+      card.querySelector(".service-toggle").focus();
+    }
   });
 }
 

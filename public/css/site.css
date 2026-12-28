@@ -186,8 +186,15 @@ details[open] strong { color: var(--sky-soft); }
 .service-back a { position: relative; z-index: 2; margin-top: auto; padding: 16px 0 4px; color: #bddaff; text-decoration: underline; text-underline-offset: 5px; }
 .service-toggle { position: absolute; inset: 0; z-index: 1; }
 .service.open .service-inner { transform: rotateY(180deg); }
-/* Once a card is turned, clicks pass through to its link. The front stays clickable. */
+/* The back can't be reached until the card is turned. Then clicks pass through to its link. */
+.service-back { visibility: hidden; transition: visibility 0s .6s; }
+.service.open .service-back { visibility: visible; transition: none; }
 .service.open .service-toggle { z-index: 0; }
+@media (hover: hover) {
+  .service:hover .service-inner { transform: rotateY(180deg); }
+  .service:hover .service-back { visibility: visible; transition: none; }
+  .service:hover .service-toggle { z-index: 0; }
+}
 
 /* Our process */
 .process { display: grid; grid-template-columns: 43% 49%; justify-content: space-between; align-items: center; }
@@ -384,5 +391,5 @@ dialog .btn { margin: 24px 24px 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .service-inner { transition: none; }
+  .service-inner, .service-back { transition: none; }
 }
