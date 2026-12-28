@@ -845,7 +845,8 @@ body[data-design="connect"] .homepage .heroSection.connect {
 }
 
 body[data-design="questions"] .homepage .heroSection.concept {
-  padding-top: clamp(162px, 21vh, 210px);
+  /* Leave equal space above and below the content after the fixed header. */
+  padding-block: calc(86px + 6vh) 6vh;
 }
 .impact-notice {
   position:absolute;top:96px;left:50%;transform:translateX(-50%);
@@ -866,7 +867,7 @@ body[data-design="questions"] .homepage .heroSection.concept {
   .impact-notice strong{grid-column:2;white-space:nowrap}
 }
 @media(max-width:768px){
-  body[data-design="questions"] .homepage .heroSection.concept {padding-top:80px;gap:clamp(24px,4svh,40px)}
+  body[data-design="questions"] .homepage .heroSection.concept {padding-block:80px 12px;gap:clamp(24px,4svh,40px)}
   .impact-notice{position:static;transform:none;flex:none;max-width:min(79vw,390px);font-size:13px}
 }
 @media(max-width:360px){.impact-notice{padding:9px;font-size:12px;gap:4px}}
