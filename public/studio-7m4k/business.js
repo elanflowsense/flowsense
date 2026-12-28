@@ -1,150 +1,28 @@
 function WorkProcess() {
-  return jsx.jsx("section", {
-    id: "process",
-    className: "aboutSection",
-    children: jsx.jsx(Container, {
-      children: jsx.jsx("div", {
-        className: "sectionContent",
-        children: jsx.jsxs(Row, {
-          className: "align-items-center",
-          children: [
-            jsx.jsx(Column, {
-              lg: 6,
-              className: "mb-5 mb-lg-0",
-              children: jsx.jsxs("div", {
-                className: "aboutTextContent",
-                children: [
-                  jsx.jsx("span", {
-                    className: "sectionLabel",
-                    children: "Our process",
-                  }),
-                  jsx.jsx("div", {
-                    className: "sectionDivider",
-                  }),
-                  jsx.jsx("h2", {
-                    className: "sectionTitle",
-                    children: "How we work together",
-                  }),
-                  jsx.jsx("p", {
-                    className: "sectionText",
-                    children:
-                      "We start with a real task your team handles every day. You get a written recommendation with costs and risks before you decide whether to build.",
-                  }),
-                ],
-              }),
-            }),
-            jsx.jsx(Column, {
-              lg: 6,
-              children: jsx.jsxs("div", {
-                className: "timeline",
-                children: [
-                  jsx.jsxs("div", {
-                    className: "timelineLine",
-                    children: [
-                      jsx.jsx("div", {
-                        className: "timelineBubble",
-                      }),
-                      jsx.jsx("div", {
-                        className: "timelineGlow",
-                      }),
-                      jsx.jsx("span", {
-                        className: "timelineComplete",
-                        children: "Ongoing support",
-                      }),
-                    ],
-                  }),
-                  jsx.jsxs("div", {
-                    className: "timelineSteps",
-                    children: [
-                      jsx.jsxs("div", {
-                        className: "timelineStep",
-                        children: [
-                          jsx.jsx("div", {
-                            className: "timelineDot",
-                          }),
-                          jsx.jsxs("div", {
-                            className: "timelineContent",
-                            children: [
-                              jsx.jsx("span", {
-                                className: "timelineWeek",
-                                children: "Step 01",
-                              }),
-                              jsx.jsx("h4", {
-                                className: "timelineTitle",
-                                children: "Find the bottleneck",
-                              }),
-                              jsx.jsx("p", {
-                                className: "timelineDesc",
-                                children:
-                                  "We follow the work across people and systems to see where time is lost or mistakes creep in.",
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                      jsx.jsxs("div", {
-                        className: "timelineStep",
-                        children: [
-                          jsx.jsx("div", {
-                            className: "timelineDot",
-                          }),
-                          jsx.jsxs("div", {
-                            className: "timelineContent",
-                            children: [
-                              jsx.jsx("span", {
-                                className: "timelineWeek",
-                                children: "Step 02",
-                              }),
-                              jsx.jsx("h4", {
-                                className: "timelineTitle",
-                                children: "Compare the options",
-                              }),
-                              jsx.jsx("p", {
-                                className: "timelineDesc",
-                                children:
-                                  "We weigh improving your tools, switching platforms or building custom software.",
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                      jsx.jsxs("div", {
-                        className: "timelineStep",
-                        children: [
-                          jsx.jsx("div", {
-                            className: "timelineDot",
-                          }),
-                          jsx.jsxs("div", {
-                            className: "timelineContent",
-                            children: [
-                              jsx.jsx("span", {
-                                className: "timelineWeek",
-                                children: "Step 03",
-                              }),
-                              jsx.jsx("h4", {
-                                className: "timelineTitle",
-                                children: "Build, test and hand over",
-                              }),
-                              jsx.jsx("p", {
-                                className: "timelineDesc",
-                                children:
-                                  "We test with your team, document the setup and train everyone who uses it. We refine it as your needs change.",
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-            }),
-          ],
-        }),
-      }),
-    }),
-  });
+  const h = React.createElement;
+  const steps = [
+    ["Find the bottleneck", "We follow the work across people and systems to see where time is lost or mistakes creep in."],
+    ["Compare the options", "We weigh improving your tools, switching platforms or building custom software."],
+    ["Build, test and hand over", "We test with your team, document the setup and train everyone who uses it. We refine it as your needs change."],
+  ];
+  return h("section", { id: "process", "aria-labelledby": "process-title" },
+    h("img", { src: "/studio-7m4k/assets/collaboration.jpg", alt: "Two colleagues working side by side at their computers", loading: "lazy", width: 1440, height: 960 }),
+    h("div", { className: "process-copy" },
+      h("span", null, "Our process"),
+      h("h2", { id: "process-title" }, "How we work together"),
+      h("p", null, "We start with a real task your team handles every day. You get a written recommendation with costs and risks before you decide whether to build."),
+      h("ol", null, steps.map(([title, description], index) =>
+        h("li", { key: title },
+          h("span", { "aria-hidden": true }, String(index + 1).padStart(2, "0")),
+          h("h3", null, title),
+          h("p", null, description),
+        )
+      )),
+    ),
+  );
 }
+
+
 const offers = [
   {
     title: "Data Integration",
@@ -315,8 +193,13 @@ function AboutFlow({ go }) {
 }
 function Testimonials() {
   const h = React.createElement,
-    [current, select] = React.useState(0);
-  const [name, role, portrait, quote] = [
+    [current, select] = React.useState(0),
+    [direction, setDirection] = React.useState("");
+  function advance(value) {
+    setDirection(value);
+    select(index => 1 - index);
+  }
+  const clients = [
     [
       "Aaron Liberman",
       "COO, Grupo Estrella",
@@ -329,7 +212,7 @@ function Testimonials() {
       "patrick-mcdonnell",
       "“FlowSense Solutions gave us the data foundation we didn’t know we were missing. Our reporting went from a manual headache to a fully automated pipeline, and we finally have the visibility to make confident, data-driven decisions as we scale.”",
     ],
-  ][current];
+  ];
   return h(
     "section",
     { id: "testimonials", "aria-label": "Client testimonials" },
@@ -347,7 +230,7 @@ function Testimonials() {
             "button",
             {
               "aria-label": "Previous testimonial",
-              onClick: () => select(1 - current),
+              onClick: () => advance("prev"),
             },
             "←",
           ),
@@ -356,41 +239,47 @@ function Testimonials() {
             "button",
             {
               "aria-label": "Next testimonial",
-              onClick: () => select(1 - current),
+              onClick: () => advance("next"),
             },
             "→",
           ),
         ),
       ),
       h(
-        "figure",
-        { "aria-live": "polite", "aria-atomic": true },
-        h("blockquote", null, quote),
-        current === 0
-          ? h(
-              "p",
+        "div",
+        { className: "client-stage " + direction, "aria-live": "polite", "aria-atomic": true },
+        clients.map(([name, role, portrait, quote], index) =>
+          h(
+            "figure",
+            { key: name, "aria-hidden": index !== current },
+            h("blockquote", null, quote),
+            index === 0
+              ? h(
+                  "p",
+                  null,
+                  "Grupo Estrella now processes ",
+                  h("strong", null, "9× the loan volume"),
+                  " with the same team.",
+                )
+              : h(
+                  "p",
+                  null,
+                  "Flapjack replaced manual reporting with ",
+                  h("strong", null, "a fully automated data pipeline"),
+                  ".",
+                ),
+            h(
+              "figcaption",
               null,
-              "Grupo Estrella now processes ",
-              h("strong", null, "9× the loan volume"),
-              " with the same team.",
-            )
-          : h(
-              "p",
-              null,
-              "Flapjack replaced manual reporting with ",
-              h("strong", null, "a fully automated data pipeline"),
-              ".",
+              h("img", {
+                src: "assets/" + portrait + ".jpg",
+                alt: "",
+                width: 60,
+                height: 60,
+              }),
+              h("div", null, h("b", null, name), role),
             ),
-        h(
-          "figcaption",
-          null,
-          h("img", {
-            src: "assets/" + portrait + ".jpg",
-            alt: "",
-            width: 60,
-            height: 60,
-          }),
-          h("div", null, h("b", null, name), role),
+          )
         ),
       ),
     ),

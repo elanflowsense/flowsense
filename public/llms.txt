@@ -5,8 +5,8 @@
 ## Company and services
 
 - [Company guide](https://www.flowsensesolutions.com/for-ai)
-- [Services](https://www.flowsensesolutions.com/#capabilities)
-- [Consulting process](https://www.flowsensesolutions.com/#approach)
+- [Services](https://www.flowsensesolutions.com/#services)
+- [Consulting process](https://www.flowsensesolutions.com/#process)
 - [Discovery call](https://www.flowsensesolutions.com/#contact)
 
 ## Case studies and architecture

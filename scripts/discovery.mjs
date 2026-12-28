@@ -27,7 +27,7 @@ const stories = paths.map(path => {
 const heading = "# FlowSense Solutions\n\n> " + intro;
 const guideURL = host + "/for-ai";
 write("llms.txt", [heading, "## Company and services",
-  "- [Company guide]("+guideURL+")\n- [Services]("+host+"/#services)\n- [Consulting process]("+host+"/#approach)\n- [Discovery call]("+host+"/#contact)",
+  "- [Company guide]("+guideURL+")\n- [Services]("+host+"/#services)\n- [Consulting process]("+host+"/#process)\n- [Discovery call]("+host+"/#contact)",
   "## Case studies and architecture",
   stories.map(s=>"- ["+s.title+"]("+s.url+") — "+s.description).join("\n"),
   "## Full text", "- [Company guide and all case studies]("+host+"/llms-full.txt)"].join("\n\n"));

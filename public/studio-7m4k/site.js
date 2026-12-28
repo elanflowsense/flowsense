@@ -55,8 +55,14 @@ const Homepage = () => {
   }, []);
   React.useEffect(() => {
     function showLinkedSection() {
-      const target = location.hash.slice(1);
-      if (target === "contact" || target === "services" || target === "ask-ai" || target === "free-review" || stories.some(story => target === "case-" + story.id)) {
+      const hash = location.hash.slice(1);
+      const aliases = new Map([
+        ["work", "case-forecast"], ["capabilities", "services"], ["approach", "process"],
+        ...stories.map(story => [story.page, "case-" + story.id]),
+      ]);
+      const target = aliases.get(hash) || hash;
+      if (hash === "top") document.querySelector(".homepage")?.scrollTo(0, 0);
+      if (["process", "about", "testimonials", "contact"].includes(target) || target === "services" || target === "ask-ai" || target === "free-review" || stories.some(story => target === "case-" + story.id)) {
         document.getElementById(target)?.scrollIntoView({behavior: "instant", block: "start"});
       }
     }

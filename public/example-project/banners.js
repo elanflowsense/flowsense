@@ -12,7 +12,7 @@ stories.push({
   page: "lending",
 });
 for (const story of stories) {
-  story.href = "/example-project/case-studies/" + story.page;
+  story.href = "/case-studies/" + story.page;
 }
 
 // Numbered links keep both review galleries available.
@@ -49,7 +49,7 @@ const concepts = [
     theme: "questions",
     title: "Data solutions",
     accent: "for your business.",
-    copy: "FlowSense Solutions is a data and automation consulting firm. We work with your existing systems, from your CRM and accounting software to your inventory and operations platforms, to streamline your business. We connect your tools, automate repetitive tasks and bring your data together so you can make better decisions. Everything we build is tailored to your business, making your existing systems work better together.",
+    copy: "FlowSense Solutions is a data and automation consulting firm. We connect your existing CRM, accounting, inventory and operations systems, automate repetitive tasks and bring your data together so you can make better decisions. We tailor each solution to the way your team works.",
     interests: [
       [
         "Predicting demand with AI",
