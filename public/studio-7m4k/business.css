@@ -550,7 +550,6 @@ body[data-design="questions"] #root .onyxNav { background-color:#0b1637; }
   min-height: 0;
   object-fit: cover;
   object-position: 55% center;
-  filter: grayscale(1);
 }
 .process-copy { padding: max(118px, 7vw) 0 4vw; align-self: center; }
 .process-copy span {
