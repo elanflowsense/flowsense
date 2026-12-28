@@ -83,12 +83,53 @@ if (testimonialSlider) {
     slides.forEach((slide, slideIndex) => {
       slide.hidden = slideIndex !== activeIndex;
     });
-    const name = slides[activeIndex].querySelector(".person b").textContent;
-    status.textContent = `${activeIndex + 1} of ${slides.length} · ${name}`;
+    status.textContent = `${activeIndex + 1} of ${slides.length}`;
   }
 
   testimonialSlider.querySelector(".testimonial-prev").addEventListener("click", () => showTestimonial(activeIndex - 1));
   testimonialSlider.querySelector(".testimonial-next").addEventListener("click", () => showTestimonial(activeIndex + 1));
+}
+
+// Service cards turn over on hover, tap or keyboard.
+for (const card of document.querySelectorAll(".service")) {
+  const toggle = card.querySelector(".service-toggle");
+  const back = card.querySelector(".service-back");
+  const turn = (open) => {
+    card.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open);
+    back.inert = !open;
+  };
+  turn(false);
+  let hovered = false;
+  card.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") { hovered = true; turn(true); }
+  });
+  card.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") { hovered = false; turn(false); }
+  });
+  card.addEventListener("click", (event) => {
+    if (event.target.closest("a")) return turn(false);
+    if (!hovered || event.detail === 0) turn(!card.classList.contains("open"));
+  });
+  card.addEventListener("focusout", (event) => {
+    if (!hovered && !card.contains(event.relatedTarget)) turn(false);
+  });
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { turn(false); toggle.focus(); }
+  });
+}
+
+// Copies the Ask AI question.
+const copyQuestion = document.querySelector("[data-question]");
+if (copyQuestion) {
+  copyQuestion.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(copyQuestion.dataset.question);
+      copyQuestion.textContent = "Question copied";
+    } catch {
+      copyQuestion.nextElementSibling.textContent = copyQuestion.dataset.question;
+    }
+  });
 }
 
 // Menu on phones and tablets.
