@@ -58,7 +58,7 @@ const concepts = [
       ],
       [
         "Automating routine tasks",
-        "attendance",
+        "education",
         "M21 10a9 9 0 0 0-16-4L3 9m0-5v5h5M3 14a9 9 0 0 0 16 4l2-3m0 5v-5h-5M9 12l2 2 4-4",
       ],
       [
@@ -71,7 +71,7 @@ const concepts = [
         "lending",
         "M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
       ],
-      ["Simplifying reporting", "lending#section-4", "M3 3v18h18M8 16v-5m5 5V5m5 11V8"],
+      ["Simplifying reporting", "lending", "M3 3v18h18M8 16v-5m5 5V5m5 11V8"],
     ],
   },
   {
@@ -302,8 +302,8 @@ function Banner({ design, go }) {
         el("p", null, "See real examples of how we automate everyday work"),
         ...design.interests.map(([label, target, icon]) =>
           el(
-            "a",
-            { key: label, href: "/case-studies/" + target },
+            "button",
+            { key: label, type: "button", onClick: () => go("#case-" + target) },
             el(
               "svg",
               {
