@@ -288,46 +288,7 @@ function Testimonials() {
 function Contact({ go }) {
   const h = React.createElement,
     email = "alex@flowsensesolutions.com";
-  const dialog = React.useRef(null);
-  const [prepared, setPrepared] = React.useState(false);
-  function draft(e) {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const body = [
-      data.get("message").trim(),
-      "",
-      [data.get("name").trim(), data.get("company").trim()]
-        .filter(Boolean)
-        .join(" · "),
-      data.get("email"),
-    ].join("\r\n");
-    setPrepared(true);
-    location.href =
-      "mailto:" +
-      email +
-      "?subject=" +
-      encodeURIComponent(
-        "Discovery call request from " + data.get("name").trim(),
-      ) +
-      "&body=" +
-      encodeURIComponent(body);
-  }
-  function field(name, label, type, autoComplete) {
-    return h(
-      "label",
-      null,
-      label,
-      h("input", {
-        name,
-        type,
-        autoComplete,
-        required: name !== "company",
-        maxLength: 100,
-        pattern:
-          type === "text" && name !== "company" ? ".*" + "\\S.*" : undefined,
-      }),
-    );
-  }
+  const mail = () => h("a", { href: "mailto:" + email }, email);
   return h(
     "section",
     { className: "fs-block", id: "contact" },
@@ -346,63 +307,22 @@ function Contact({ go }) {
         "You don\u2019t need a technical brief or a preferred tool. There\u2019s no obligation to build.",
       ),
       h(
-        "button",
-        { onClick: () => dialog.current.showModal() },
+        "a",
+        {
+          className: "book-call",
+          href: window.FLOWSENSE_BOOKING_URL,
+          target: "_blank",
+          rel: "noopener noreferrer",
+        },
         "Book a discovery call",
       ),
-    ),
-    h(
-      "dialog",
-      { ref: dialog, "aria-label": "Request a discovery call" },
-      h(
-        "form",
-        { onSubmit: draft, onChange: () => setPrepared(false) },
-        h(
-          "button",
-          {
-            type: "button",
-            className: "close-call",
-            "aria-label": "Close form",
-            onClick: () => dialog.current.close(),
-          },
-          "×",
-        ),
-        h("h3", null, "Request a discovery call"),
-        field("name", "Your name", "text", "name"),
-        field("email", "Work email", "email", "email"),
-        field("company", "Company (optional)", "text", "organization"),
-        h(
-          "label",
-          null,
-          "How can we help?",
-          h("textarea", {
-            name: "message",
-            rows: 4,
-            required: true,
-            maxLength: 1000,
-            placeholder: "We spend hours each week…",
-            onInput: (e) =>
-              e.target.setCustomValidity(
-                e.target.value.trim() ? "" : "Please describe your project.",
-              ),
-          }),
-        ),
-        h("button", { type: "submit" }, "Continue to email ↗"),
-        h(
-          "small",
-          { role: "status" },
-          prepared
-            ? "Send the draft in your email app. If it didn’t open, email us directly at " +
-                email +
-                "."
-            : "Send the request from your email app. We’ll arrange a time by email.",
-        ),
-      ),
+      h("p", { className: "prefer-email" }, "Prefer email? Reach us at ", mail(), "."),
     ),
     h(
       "footer",
       null,
       h("span", null, "© " + new Date().getFullYear() + " FlowSense Solutions"),
+      mail(),
       h("a", { href: "/for-ai" }, "AI and LLM Info"),
       h("button", { onClick: () => go(".heroSection") }, "Back to top ↑"),
     ),
