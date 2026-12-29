@@ -324,6 +324,8 @@ function Contact({ go }) {
       h("span", null, "© " + new Date().getFullYear() + " FlowSense Solutions"),
       mail(),
       h("a", { href: "/for-ai" }, "AI and LLM Info"),
+      h("a", { href: "/privacy" }, "Privacy Policy"),
+      h("a", { href: "/eula" }, "Terms"),
       h("button", { onClick: () => go(".heroSection") }, "Back to top ↑"),
     ),
   );
