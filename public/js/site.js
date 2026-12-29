@@ -1,7 +1,7 @@
 // The web address of the booking calendar, between the quotes.
-// This is Johnny's calendar for now. Swap it for Elan's when that link is ready.
+// This is Alex's calendar.
 // If it is empty, the booking pop-up says that scheduling isn't connected.
-const BOOKING_URL = "https://calendar.app.google/L3Vv8qF7wKtuhieX7";
+const BOOKING_URL = "https://calendar.app.google/DuimrSCYu6EBWeiu9";
 
 if (BOOKING_URL) {
   const link = document.getElementById("booking-link");
