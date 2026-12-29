@@ -34,13 +34,13 @@ Start with one recurring task. We walk through it with your team, find where tim
 
 ## How can I get a project estimate?
 
-FlowSense offers a free review of a task your team repeats each week. To discuss scope and cost, email info@flowsensesolutions.com with the task, the software involved and what slows your team down. The results in each case study describe that client’s project.
+FlowSense offers a free review of a task your team repeats each week. To discuss scope and cost, email alex@flowsensesolutions.com with the task, the software involved and what slows your team down. The results in each case study describe that client’s project.
 
 ## E-commerce forecasting case study
 
 https://www.flowsensesolutions.com/case-studies/forecast
 
-How FlowSense built a daily, category-level revenue forecast for an e-commerce company using Shopify, BigQuery and machine learning.
+How FlowSense Solutions built a daily, category-level revenue forecast for an e-commerce company using Shopify, BigQuery and machine learning.
 
 ### AT A GLANCE
 - Client: An e-commerce company with subscription and one-time sales (name withheld)
@@ -150,7 +150,7 @@ Daily orchestration. Airflow schedules loading, validation and scoring. The team
 
 https://www.flowsensesolutions.com/case-studies/inventory
 
-How FlowSense connected SAP, Manhattan, UPS and Shopify in Power BI to track inventory from the factory to checkout.
+How FlowSense Solutions connected SAP, Manhattan, UPS and Shopify in Power BI to track inventory from the factory to checkout.
 
 ### THE PART THAT WAS THERE ALL ALONG
 
@@ -244,7 +244,7 @@ Airflow scheduling and checks. The pipeline reconciles loads against source tota
 
 https://www.flowsensesolutions.com/case-studies/attendance
 
-How FlowSense connected Salesforce, Snowflake and Iterable to automate class reminders and follow-ups based on attendance.
+How FlowSense Solutions connected Salesforce, Snowflake and Iterable to automate class reminders and follow-ups based on attendance.
 
 ### WHAT WAS SLOWING THE TEAM DOWN
 
