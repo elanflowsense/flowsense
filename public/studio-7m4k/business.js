@@ -287,7 +287,7 @@ function Testimonials() {
 }
 function Contact({ go }) {
   const h = React.createElement,
-    email = "info@flowsensesolutions.com";
+    email = "alex@flowsensesolutions.com";
   const dialog = React.useRef(null);
   const [prepared, setPrepared] = React.useState(false);
   function draft(e) {

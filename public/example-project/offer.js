@@ -1,5 +1,5 @@
 // The booking calendar, used by the top of the home page and the free audit section.
-window.FLOWSENSE_BOOKING_URL = "https://calendar.app.google/L3Vv8qF7wKtuhieX7";
+window.FLOWSENSE_BOOKING_URL = "https://calendar.app.google/DuimrSCYu6EBWeiu9";
 
 window.FlowSenseOffer = function DiscoveryOffer() {
   const h = React.createElement;
