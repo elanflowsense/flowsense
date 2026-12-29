@@ -3,7 +3,7 @@ stories.push({
   id: "lending",
   topic: "Private lending",
   title: "From over an hour to under five minutes per loan",
-  context: "Applications were piling up at a private lender. FlowSense built a custom CRM that gave underwriters one place to review credit checks, income documents and payment history.",
+  context: "Applications were piling up at a private lender. FlowSense Solutions built a custom CRM that gave underwriters one place to review credit checks, income documents and payment history.",
   result: "The team could underwrite a loan in under five minutes. The lender also saved over $17,000 a month on third-party software and tools.",
   src: "/assets/flowsense-lending-v2.mp4",
   poster: "/assets/lending-thumbnail-1280.jpg",
@@ -47,9 +47,10 @@ const concepts = [
   {
     name: "Business solutions",
     theme: "questions",
+    headline: ["Build the right foundation.", "Unlock the power of technology."],
     title: "Data solutions",
     accent: "for your business.",
-    copy: "FlowSense Solutions is a data and automation consulting firm that specializes in connecting business systems, automating workflows and building custom AI solutions. We help businesses cut down on manual work and get more out of the software and data they already have.",
+    copy: "We help growing businesses eliminate manual work, connect disconnected systems and scale without unnecessary overhead. From optimizing your existing software to building custom solutions, we find the right technology for your business.",
     interests: [
       [
         "Predicting demand with AI",
@@ -237,8 +238,10 @@ function ServiceHeading({ design }) {
     return () => clearInterval(timer);
   }, []);
   return el(
-    "h1",
+    "div",
     {
+      className: "service-line",
+      role: "img",
       "aria-label":
         services.join(", ") + " for your business.",
     },
@@ -370,9 +373,14 @@ function Banner({ design, go }) {
       "div",
       { className: "concept-copy" },
       design.interests
-        ? el(ServiceHeading, { design })
+        ? el(React.Fragment, null,
+            el("h1", null, design.headline[0], " ", el("span", null, design.headline[1])),
+            el(ServiceHeading, { design }))
         : el("h1", null, design.title + " ", el("em", null, design.accent)),
       el("p", null, design.copy),
+      design.interests && el("div", { className: "hero-call" },
+        el("a", { href: window.FLOWSENSE_BOOKING_URL, target: "_blank", rel: "noopener noreferrer" }, "Book a free discovery call"),
+        el("small", null, "Start with one business problem. No technical brief or commitment required.")),
       design.action && link(design.action, design.target),
     ),
     art,

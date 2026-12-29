@@ -4,7 +4,7 @@ const stories = [
     topic: "Revenue forecasting",
     title: "Seeing sales trends before placing the next order",
     context:
-      "An online retailer needed to order stock and plan ad spending before it knew how each category would sell. FlowSense built 30-, 60- and 90-day forecasts that update daily against actual sales.",
+      "An online retailer needed to order stock and plan ad spending before it knew how each category would sell. FlowSense Solutions built 30-, 60- and 90-day forecasts that update daily against actual sales.",
     result:
       "The team could adjust orders and ad spending as soon as a category drifted from forecast.",
     film: "flowsense-forecast-v1.mp4",
@@ -16,10 +16,11 @@ const stories = [
     topic: "Inventory tracking",
     title: "One view of stock from plant to store",
     context:
-      "Finding an item meant checking several systems and combining the results in a spreadsheet. FlowSense connected factory, warehouse, shipping and store records in one inventory view.",
+      "Finding an item meant checking several systems and combining the results in a spreadsheet. FlowSense Solutions connected factory, warehouse, shipping and store records in one inventory view.",
     result:
       "The team could locate stock it already owned and move it before buying or making more.",
     film: "flowsense-inventory-v7.mp4",
+    poster: "/assets/inventory-cover-1280.jpg",
     duration: "1:21",
     page: "inventory",
   },
@@ -28,7 +29,7 @@ const stories = [
     topic: "Education",
     title: "A personal follow-up after every class",
     context:
-      "Staff used to sort student lists by hand after each class. FlowSense connected registration, attendance and customer records to automate the next email.",
+      "Staff used to sort student lists by hand after each class. FlowSense Solutions connected registration, attendance and customer records to automate the next email.",
     result:
       "Students received reminders, follow-ups and class suggestions based on their own attendance.",
     film: "flowsense-education-v4.mp4",

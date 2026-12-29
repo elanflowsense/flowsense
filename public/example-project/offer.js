@@ -1,3 +1,6 @@
+// The booking calendar, used by the top of the home page and the free audit section.
+window.FLOWSENSE_BOOKING_URL = "https://calendar.app.google/L3Vv8qF7wKtuhieX7";
+
 window.FlowSenseOffer = function DiscoveryOffer() {
   const h = React.createElement;
   const panel = React.useRef(null);
@@ -17,6 +20,6 @@ window.FlowSenseOffer = function DiscoveryOffer() {
       "We’ll audit your", h("br"),
       h("em", null, "business for ", h("span", {className:"free"}, "free."))),
     h("p", null, "Walk us through a task your team repeats every week. We’ll pinpoint where time gets lost and recommend the first change to make, whether that’s cutting a step or automating it."),
-    h("a", {href:"https://calendar.app.google/L3Vv8qF7wKtuhieX7", target:"_blank", rel:"noopener noreferrer"},
+    h("a", {href:window.FLOWSENSE_BOOKING_URL, target:"_blank", rel:"noopener noreferrer"},
       "Book a discovery call", h("span", {"aria-hidden":true}, " ↗")));
 };
