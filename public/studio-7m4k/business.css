@@ -437,11 +437,24 @@
   margin-bottom: 1.2em;
   color: #e7efff;
 }
-#contact .call-details button {
+#contact .book-call {
+  display: inline-block;
   background: #2161eb;
   color: white;
   border-radius: 40px;
   padding: 14px 24px;
+  font-weight: 550;
+  text-decoration: none;
+}
+#contact .book-call:is(:hover, :focus-visible) {
+  background: #1a50c8;
+}
+#contact .call-details .prefer-email {
+  margin: 18px 0 0;
+}
+#contact .prefer-email a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
 }
 #contact footer {
   margin-top: 50px;
