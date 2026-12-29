@@ -159,7 +159,7 @@ function AboutFlow({ go }) {
     h(
       "div",
       null,
-      h("strong", null, "About FlowSense"),
+      h("strong", null, "About FlowSense Solutions"),
       h("h2", null, "Experienced people who understand your business."),
     ),
     h(
@@ -173,7 +173,7 @@ function AboutFlow({ go }) {
       h(
         "p",
         null,
-        "At FlowSense, you work directly with senior advisors and engineers. The people who sit down with your finance team to trace a month-end report can also build the integration that gets it out on time.",
+        "At FlowSense Solutions, you work directly with senior advisors and engineers. The people who sit down with your finance team to trace a month-end report can also build the integration that gets it out on time.",
       ),
       h("button", { onClick: () => go("#contact") }, "Talk to our team ↘"),
     ),

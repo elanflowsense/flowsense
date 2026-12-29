@@ -898,3 +898,46 @@ body[data-design="questions"] .homepage .heroSection.concept {
 @media (max-width: 768px) {
   .questions-list p {font-size: 16px;}
 }
+
+/* Top of the home page: headline, moving list of services, blurb, then the call button. */
+.questions h1 {
+  font-size: clamp(34px, 3.75vw, 74px);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  white-space: normal;
+}
+.questions h1 span { display: block; }
+.service-line {
+  margin-top: 0.75em;
+  font-size: clamp(27px, 2.7vw, 54px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.service-line em { display: block; font-family: Georgia, serif; }
+.questions .concept-copy p { margin: 1.2em 0 1.5em; }
+.hero-call a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  padding: 14px 38px;
+  border-radius: 999px;
+  background: #1d66f0;
+  color: #fff;
+  font-size: clamp(18px, 1.4vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+.hero-call a:hover { background: #3a7bf7; }
+.hero-call a:focus-visible { outline: 3px solid #82c6ff; outline-offset: 5px; }
+.hero-call small { display: block; margin-top: 13px; color: #b9cbec; font-size: 15px; }
+@media (max-width: 768px) {
+  .questions h1 { font-size: clamp(25px, 7.5vw, 52px); }
+  .service-line { margin-top: 0.6em; font-size: clamp(22px, 6.4vw, 42px); }
+  .questions .concept-copy p { margin: 14px 0 18px; line-height: 1.45; }
+  .hero-call a { width: 100%; min-height: 56px; padding: 12px 16px; font-size: 18px; }
+  .hero-call small { margin-top: 10px; font-size: 14px; line-height: 1.4; }
+}
